@@ -321,9 +321,8 @@ fn home_assistant_finds_the_entities_sees_their_states_and_sets_them() {
     });
     stop.store(true, Ordering::SeqCst);
     thread.join().unwrap();
-    assert_eq!(
-        count("procerion/house/status", "offline"),
-        2,
-        "offline when stopped"
-    );
+    // The broker takes the last message in its own thread: wait for it.
+    wait("offline when stopped", &|| {
+        count("procerion/house/status", "offline") == 2
+    });
 }
