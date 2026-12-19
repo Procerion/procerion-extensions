@@ -1,0 +1,41 @@
+# An extension for the PLC (plugin API v1.44): the service procerion-homeassistant, which the
+# runtime starts beside itself. It announces the program's variables to Home Assistant over MQTT
+# and writes what Home Assistant sets; its setup tool runs in Studio. Built with scripts/build-homeassistant-extension.ps1 into
+# bin/service/<platform>/; Studio installs it on the PLC when a program uses it.
+schema_version = 1
+id = "org.procerion.homeassistant"
+name = "Home Assistant"
+version = "0.1.1"
+kind = "service"
+status = "service-ready"
+
+[service]
+program = "procerion-homeassistant"
+description = "Shows the PLC's variables in Home Assistant and lets Home Assistant set those you allow, over the MQTT broker Home Assistant uses."
+
+# The setup tool: Studio starts it from the PLC's extension row (a window that edits what the
+# PLC shows in Home Assistant), and without a window when the program is built.
+[service.setup]
+executables = { windows = "bin/setup/windows-x86_64/procerion-homeassistant-setup.exe", linux = "bin/setup/linux-x86_64/procerion-homeassistant-setup" }
+arguments = ["--setup", "{setup}", "--language", "{language}"]
+build_arguments = ["--build", "{setup}", "--language", "{language}"]
+
+# «Show in Home Assistant» on a variable in Studio: opens the tool with the variable, which adds
+# it as an entity or shows the entity that has it.
+[service.setup.offer]
+label = "Show in Home Assistant"
+types = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "BYTE", "WORD", "DWORD", "REAL", "LREAL", "STRING", "WSTRING"]
+
+[service.setup.offer.i18n]
+nb = "Vis i Home Assistant"
+de = "In Home Assistant zeigen"
+fr = "Afficher dans Home Assistant"
+
+[i18n.nb]
+description = "Viser PLS-ens variabler i Home Assistant og lar Home Assistant sette dem du tillater, gjennom MQTT-megleren Home Assistant bruker."
+
+[i18n.de]
+description = "Zeigt die Variablen der SPS in Home Assistant und lässt Home Assistant die freigegebenen setzen, über den MQTT-Broker, den Home Assistant nutzt."
+
+[i18n.fr]
+description = "Affiche les variables de l'automate dans Home Assistant et laisse Home Assistant régler celles que vous autorisez, via le broker MQTT qu'utilise Home Assistant."

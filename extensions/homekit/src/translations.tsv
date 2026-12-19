@@ -1,0 +1,75 @@
+Kan ikke lese oppsettet for Apple Hjem: {}	The Apple Home setup cannot be read: {}	Die Einrichtung für Apple Home kann nicht gelesen werden: {}	La configuration d'Apple Maison ne peut pas être lue : {}
+{} tilbehør	{} accessories	{} Geräte	{} accessoires
+{} tilbehør har ingen variabel ennå: de sendes ikke til PLS-en før de får en.	{} accessories have no variable yet: they are not sent to the PLC until they get one.	{} Geräte haben noch keine Variable: Sie werden erst an die SPS gesendet, wenn sie eine haben.	{} accessoires n'ont pas encore de variable : ils ne sont envoyés à l'automate qu'une fois qu'ils en ont une.
+Apple Hjem: {}	Apple Home: {}	Apple Home: {}	Apple Maison : {}
+Apple Hjem: {} ({}) finnes ikke i programmet.	Apple Home: {} ({}) is not in the program.	Apple Home: {} ({}) ist nicht im Programm.	Apple Maison : {} ({}) n'est pas dans le programme.
+Bryter	Switch	Schalter	Interrupteur
+Stikkontakt	Outlet	Steckdose	Prise
+Lys	Light	Licht	Lumière
+Vifte	Fan	Ventilator	Ventilateur
+Temperaturføler	Temperature sensor	Temperatursensor	Capteur de température
+Fuktføler	Humidity sensor	Feuchtesensor	Capteur d'humidité
+Lysføler	Light sensor	Lichtsensor	Capteur de luminosité
+Kontaktføler	Contact sensor	Kontaktsensor	Capteur de contact
+Bevegelsesføler	Motion sensor	Bewegungsmelder	Détecteur de mouvement
+Lekkasjeføler	Leak sensor	Lecksensor	Détecteur de fuite
+Termostat	Thermostat	Thermostat	Thermostat
+Persienne	Window covering	Beschattung	Store
+Navn i Hjem-appen	Name in the Home app	Name in der Home-App	Nom dans l'app Maison
+Oppsettkode	Setup code	Einrichtungscode	Code de configuration
+Ny kode	New code	Neuer Code	Nouveau code
+En paret Hjem-app virker videre; en ny kode trengs bare for å pare på nytt.	A paired Home app keeps working; a new code is needed only to pair again.	Eine gekoppelte Home-App funktioniert weiter; ein neuer Code wird nur zum erneuten Koppeln gebraucht.	Une app Maison jumelée continue de fonctionner ; un nouveau code ne sert qu'à jumeler à nouveau.
+Oppsettdata	Setup payload	Einrichtungsdaten	Données de configuration
+Teksten i HomeKits QR-kode: en QR-kode laget av den lar Hjem-appen legge til broen uten å taste koden.	The text of HomeKit's QR code: a QR code made from it lets the Home app add the bridge without typing the code.	Der Text des HomeKit-QR-Codes: Ein daraus erzeugter QR-Code lässt die Home-App die Bridge ohne Eingabe des Codes hinzufügen.	Le texte du code QR HomeKit : un code QR créé à partir de lui permet à l'app Maison d'ajouter le pont sans saisir le code.
+Kopier	Copy	Kopieren	Copier
+Port	Port	Port	Port
+Se på verdiene hvert	Look at the values every	Werte prüfen alle	Examiner les valeurs toutes les
+I Hjem-appen: + → Legg til tilbehør → Flere valg …, velg broen og tast oppsettkoden. Appen sier at tilbehøret ikke er sertifisert; legg det til likevel. iPhonen eller iPaden må være på samme nett som PLS-en.	In the Home app: + → Add accessory → More options …, choose the bridge, and type the setup code. The app says the accessory is not certified; add it anyway. The iPhone or iPad must be on the same network as the PLC.	In der Home-App: + → Gerät hinzufügen → Weitere Optionen …, die Bridge wählen und den Einrichtungscode eingeben. Die App meldet, dass das Gerät nicht zertifiziert ist; trotzdem hinzufügen. iPhone oder iPad müssen im selben Netz wie die SPS sein.	Dans l'app Maison : + → Ajouter un accessoire → Plus d'options …, choisissez le pont et saisissez le code. L'app indique que l'accessoire n'est pas certifié ; ajoutez-le quand même. L'iPhone ou l'iPad doit être sur le même réseau que l'automate.
++ Fra programmet …	+ From the program …	+ Aus dem Programm …	+ Depuis le programme …
+Studio har ikke gitt programmets variabler ennå.	Studio has not given the program's variables yet.	Studio hat die Variablen des Programms noch nicht übergeben.	Studio n'a pas encore transmis les variables du programme.
+Alle variabler Apple Hjem kan vise, er i listen.	Every variable Apple Home can show is in the list.	Jede Variable, die Apple Home zeigen kann, ist in der Liste.	Toutes les variables qu'Apple Maison peut afficher sont dans la liste.
+Programmets egne variabler og de globale, navngitt fra kommentarene: Temp : REAL; (* Stue [°C] *)	The program's own variables and the global ones, named from their comments: Temp : REAL; (* Living room [°C] *)	Die eigenen Variablen des Programms und die globalen, benannt nach ihren Kommentaren: Temp : REAL; (* Wohnzimmer [°C] *)	Les variables propres du programme et les globales, nommées d'après leurs commentaires : Temp : REAL; (* Salon [°C] *)
+Søk i variablene	Search the variables	Variablen durchsuchen	Rechercher dans les variables
++ Tilbehør	+ Accessory	+ Gerät	+ Accessoire
+Nytt tilbehør	New accessory	Neues Gerät	Nouvel accessoire
++ Termostat	+ Thermostat	+ Thermostat	+ Thermostat
+Et rom: temperaturen, settpunktet Hjem-appen setter, og eventuelt varme og av/på	A room: its temperature, the setpoint the Home app sets, and optionally heating and on/off	Ein Raum: seine Temperatur, der Sollwert, den die Home-App setzt, und optional Heizen und Ein/Aus	Une pièce : sa température, la consigne que règle l'app Maison, et éventuellement le chauffage et marche/arrêt
+Rom	Room	Raum	Pièce
+Hjem-appen kjenner tilbehøret på id-en: bokstaver, sifre, '-' og '_'. Behold den, ellers kommer tilbehøret igjen som et nytt.	The Home app knows the accessory by its id: letters, digits, '-' and '_'. Keep it, or the accessory comes again as a new one.	Die Home-App kennt das Gerät an seiner ID: Buchstaben, Ziffern, '-' und '_'. Behalten Sie sie, sonst erscheint das Gerät als neues.	L'app Maison reconnaît l'accessoire à son id : lettres, chiffres, '-' et '_'. Gardez-le, sinon l'accessoire revient comme un nouveau.
+Fjern	Remove	Entfernen	Supprimer
+Settpunktområde	Setpoint range	Sollwertbereich	Plage de consigne
+TRUE betyr lukket	TRUE means closed	TRUE bedeutet geschlossen	TRUE signifie fermé
+Fjernet fra prosjektet. Lukk vinduet.	Removed from the project. Close the window.	Aus dem Projekt entfernt. Schließen Sie das Fenster.	Supprimé du projet. Fermez la fenêtre.
+Gir Studio endringen …	Giving Studio the change …	Übergebe Studio die Änderung …	Transmission de la modification à Studio …
+Studio har oppsettet; det går til PLS-en med neste bygg og opplasting. Lagre prosjektet i Studio.	Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio.	Studio hat die Einrichtung; sie geht mit dem nächsten Erstellen und Hochladen an die SPS. Speichern Sie das Projekt in Studio.	Studio a la configuration ; elle part vers l'automate avec la prochaine compilation et le prochain chargement. Enregistrez le projet dans Studio.
+· Variablene er de deklarerte: bygg programmet for hele listen.	· The variables are the declared ones: build the program for the full list.	· Die Variablen sind die deklarierten: Erstellen Sie das Programm für die vollständige Liste.	· Les variables sont celles déclarées : compilez le programme pour la liste complète.
+PLS-en er en HomeKit-bro på det lokale nettet: Hjem-appen finner den selv, viser hvert tilbehør med programmets verdier, og det Hjem-appen setter, skrives inn i programmet.	The PLC is a HomeKit bridge on the local network: the Home app finds it by itself, shows each accessory with the program's values, and what the Home app sets is written into the program.	Die SPS ist eine HomeKit-Bridge im lokalen Netz: Die Home-App findet sie selbst, zeigt jedes Gerät mit den Werten des Programms, und was die Home-App setzt, wird ins Programm geschrieben.	L'automate est un pont HomeKit sur le réseau local : l'app Maison le trouve d'elle-même, affiche chaque accessoire avec les valeurs du programme, et ce que l'app Maison règle est écrit dans le programme.
+Lukk	Close	Schließen	Fermer
+Bro	Bridge	Bridge	Pont
+Tilbehør	Accessories	Geräte	Accessoires
+Glem alle paringer …	Forget all pairings …	Alle Kopplungen vergessen …	Oublier tous les jumelages …
+For en PLS som flytter til et annet hjem, eller en Hjem-app som har mistet broen.	For a PLC that moves to another home, or a Home app that lost the bridge.	Für eine SPS, die in ein anderes Zuhause umzieht, oder eine Home-App, die die Bridge verloren hat.	Pour un automate qui change de domicile, ou une app Maison qui a perdu le pont.
+Fjern Apple Hjem fra denne PLS-en …	Remove Apple Home from this PLC …	Apple Home von dieser SPS entfernen …	Retirer Apple Maison de cet automate …
+Glem alle paringer	Forget all pairings	Alle Kopplungen vergessen	Oublier tous les jumelages
+Ved neste opplasting glemmer PLS-en alle Hjem-apper den er paret med, og kan legges til igjen med oppsettkoden. Fjern broen i Hjem-appen også.	With the next upload the PLC forgets every Home app it is paired with, and can be added again with the setup code. Remove the bridge in the Home app too.	Beim nächsten Hochladen vergisst die SPS jede gekoppelte Home-App und kann mit dem Einrichtungscode erneut hinzugefügt werden. Entfernen Sie die Bridge auch in der Home-App.	Au prochain chargement, l'automate oublie toutes les apps Maison jumelées et peut être ajouté à nouveau avec le code. Retirez aussi le pont dans l'app Maison.
+Glem	Forget	Vergessen	Oublier
+Avbryt	Cancel	Abbrechen	Annuler
+Slutt å vise PLS-en i Apple Hjem	Stop showing the PLC in Apple Home	SPS nicht mehr in Apple Home zeigen	Ne plus afficher l'automate dans Apple Maison
+Oppsettet og tilbehøret slettes fra prosjektet. Fjern broen i Hjem-appen også.	The setup and its accessories are deleted from the project. Remove the bridge in the Home app too.	Die Einrichtung und ihre Geräte werden aus dem Projekt gelöscht. Entfernen Sie die Bridge auch in der Home-App.	La configuration et ses accessoires sont supprimés du projet. Retirez aussi le pont dans l'app Maison.
+Slett	Delete	Löschen	Supprimer définitivement
+Det lagrede oppsettet kan ikke leses ({}); et nytt vises.	The saved setup cannot be read ({}); a new one is shown.	Die gespeicherte Einrichtung kann nicht gelesen werden ({}); eine neue wird gezeigt.	La configuration enregistrée ne peut pas être lue ({}) ; une nouvelle est affichée.
+Lagt til: {} ({}).	Added: {} ({}).	Hinzugefügt: {} ({}).	Ajouté : {} ({}).
+Allerede i Apple Hjem: {}.	Already in Apple Home: {}.	Bereits in Apple Home: {}.	Déjà dans Apple Maison : {}.
+{} : {} kan ikke vises i Apple Hjem: bare BOOL og tall kan det.	{} : {} cannot be shown in Apple Home: only BOOL and numbers can.	{} : {} kann in Apple Home nicht gezeigt werden: nur BOOL und Zahlen.	{} : {} ne peut pas être affiché dans Apple Maison : seuls BOOL et les nombres le peuvent.
+{} ble ikke lagt til: en bro tar høyst {} tilbehør.	{} was not added: a bridge takes at most {} accessories.	{} wurde nicht hinzugefügt: Eine Bridge nimmt höchstens {} Geräte.	{} n'a pas été ajouté : un pont accepte au plus {} accessoires.
+Studio fikk ikke oppsettet: {}	Studio did not get the setup: {}	Studio hat die Einrichtung nicht erhalten: {}	Studio n'a pas reçu la configuration : {}
+Legg til alle {}	Add all {}	Alle {} hinzufügen	Ajouter les {}
+Navn	Name	Name	Nom
+Art	Kind	Art	Type
+Variabel	Variable	Variable	Variable
+Id	Id	ID	Id
+Lysstyrke (%)	Brightness (%)	Helligkeit (%)	Luminosité (%)
+Ønsket stilling (%)	Wanted position (%)	Gewünschte Position (%)	Position souhaitée (%)
+Settpunkt	Setpoint	Sollwert	Consigne
+Varmer	Heating	Heizt	Chauffe
+Av/på	On/off	Ein/Aus	Marche/arrêt

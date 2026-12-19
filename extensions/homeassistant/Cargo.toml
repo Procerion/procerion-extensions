@@ -1,0 +1,15 @@
+[package]
+name = "procerion-homeassistant"
+description = "Home Assistant on the PLC: announces the program's variables to Home Assistant over MQTT, as a service of the extension org.procerion.homeassistant beside the Procerion runtime"
+version = "0.1.1"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.324" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.324" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1.0.11"

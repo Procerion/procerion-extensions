@@ -1,0 +1,9 @@
+# The workspace of procerion-extensions; the other crates come from the core repository.
+[workspace]
+members = ["extensions/homeassistant", "extensions/homekit", "extensions/ocpp"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-Sustainable-Use-1.0"

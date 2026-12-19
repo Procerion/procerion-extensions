@@ -1,0 +1,71 @@
+Strømgrense [A]	Current limit [A]	Stromgrenze [A]	Limite de courant [A]
+Start (stigende flanke)	Start (rising edge)	Start (steigende Flanke)	Démarrer (front montant)
+Stopp (stigende flanke)	Stop (rising edge)	Stopp (steigende Flanke)	Arrêter (front montant)
+Tilkoblet	Connected	Verbunden	Connecté
+Status	Status	Status	État
+Bil tilkoblet	Car plugged in	Fahrzeug angeschlossen	Véhicule branché
+Lader nå	Charging	Lädt	En charge
+Effekt [kW]	Power [kW]	Leistung [kW]	Puissance [kW]
+Måler [kWh]	Meter [kWh]	Zähler [kWh]	Compteur [kWh]
+Økt [kWh]	Session [kWh]	Sitzung [kWh]	Session [kWh]
+Strøm [A]	Current [A]	Strom [A]	Courant [A]
+Spenning [V]	Voltage [V]	Spannung [V]	Tension [V]
+Transaksjon	Transaction	Transaktion	Transaction
+Id-brikke	Id tag	Ausweis	Badge
+Feilkode	Error code	Fehlercode	Code d'erreur
+Grensen tatt imot	Limit accepted	Grenze angenommen	Limite acceptée
+Ladestasjon	Charger	Ladestation	Borne
+Kan ikke lese OCPP-oppsettet: {}	The OCPP setup cannot be read: {}	Die OCPP-Einrichtung kann nicht gelesen werden: {}	La configuration OCPP ne peut pas être lue : {}
+{} ladestasjoner	{} chargers	{} Ladestationen	{} bornes
+OCPP: {}	OCPP: {}	OCPP: {}	OCPP : {}
+OCPP: {} ({}) finnes ikke i programmet.	OCPP: {} ({}) is not in the program.	OCPP: {} ({}) ist nicht im Programm.	OCPP : {} ({}) n'est pas dans le programme.
+Ladestasjonene kobler til uten passord: alle på nettet som kjenner id-en til en ladestasjon, kan opptre som den.	The chargers connect without a password: anyone on the network who knows a charger's id can act as it.	Die Ladestationen verbinden sich ohne Passwort: Jeder im Netz, der die Kennung einer Ladestation kennt, kann sich als sie ausgeben.	Les bornes se connectent sans mot de passe : toute personne sur le réseau qui connaît l'identifiant d'une borne peut se faire passer pour elle.
+Port	Port	Port	Port
+Kopier	Copy	Kopieren	Copier
+Slett	Delete	Löschen	Supprimer définitivement
+Avbryt	Cancel	Abbrechen	Annuler
+Se på verdiene hvert	Look at the values every	Werte prüfen alle	Examiner les valeurs toutes les
+Studio har ikke gitt programmets variabler ennå.	Studio has not given the program's variables yet.	Studio hat die Variablen des Programms noch nicht übergeben.	Studio n'a pas encore transmis les variables du programme.
+Søk i variablene	Search the variables	Variablen durchsuchen	Rechercher dans les variables
+Fjernet fra prosjektet. Lukk vinduet.	Removed from the project. Close the window.	Aus dem Projekt entfernt. Schließen Sie das Fenster.	Supprimé du projet. Fermez la fenêtre.
+Gir Studio endringen …	Giving Studio the change …	Übergebe Studio die Änderung …	Transmission de la modification à Studio …
+Studio har oppsettet; det går til PLS-en med neste bygg og opplasting. Lagre prosjektet i Studio.	Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio.	Studio hat die Einrichtung; sie geht mit dem nächsten Erstellen und Hochladen an die SPS. Speichern Sie das Projekt in Studio.	Studio a la configuration ; elle part vers l'automate avec la prochaine compilation et le prochain chargement. Enregistrez le projet dans Studio.
+· Variablene er de deklarerte: bygg programmet for hele listen.	· The variables are the declared ones: build the program for the full list.	· Die Variablen sind die deklarierten: Erstellen Sie das Programm für die vollständige Liste.	· Les variables sont celles déclarées : compilez le programme pour la liste complète.
+Det lagrede oppsettet kan ikke leses ({}); et nytt vises.	The saved setup cannot be read ({}); a new one is shown.	Die gespeicherte Einrichtung kann nicht gelesen werden ({}); eine neue wird gezeigt.	La configuration enregistrée ne peut pas être lue ({}) ; une nouvelle est affichée.
+Studio fikk ikke oppsettet: {}	Studio did not get the setup: {}	Studio hat die Einrichtung nicht erhalten: {}	Studio n'a pas reçu la configuration : {}
+Navn	Name	Name	Nom
+Passord fra hemmeligheten	Password from the secret	Passwort aus dem Geheimnis	Mot de passe depuis le secret
+ingen	none	keines	aucun
+Passordet lagres bare på PLS-en: lagre det i Studio under Datakilder → Hemmeligheter på PLS-en.	The password is kept on the PLC only: save it in Studio under Data sources → Secrets on the PLC.	Das Passwort wird nur auf der SPS gespeichert: Speichern Sie es in Studio unter Datenquellen → Geheimnisse auf der SPS.	Le mot de passe est conservé uniquement sur l'automate : enregistrez-le dans Studio sous Sources de données → Secrets sur l'automate.
+Hjerteslag	Heartbeat	Heartbeat	Battement de cœur
+Målerverdier hvert	Meter values every	Zählerwerte alle	Valeurs du compteur toutes les
+Målerstand uten bil hvert	Meter without a car every	Zählerstand ohne Fahrzeug alle	Compteur sans véhicule toutes les
+0: ladestasjonens egen innstilling	0: the charger's own setting	0: die eigene Einstellung der Ladestation	0 : le réglage propre de la borne
+Alle brikker og apper kan lade	Every card and app may charge	Jede Karte und App darf laden	Tout badge et toute app peuvent charger
+Id-brikker som kan lade, én per linje:	Id tags that may charge, one per line:	Ausweise, die laden dürfen, einer pro Zeile:	Badges autorisés à charger, un par ligne :
+En fjernstart fra programmet kan alltid, med ladestasjonens egen id-brikke.	A remote start from the program always may, with the charger's own id tag.	Ein Fernstart aus dem Programm darf immer, mit dem eigenen Ausweis der Ladestation.	Un démarrage à distance depuis le programme est toujours permis, avec le badge propre de la borne.
++ Ladestasjon	+ Charger	+ Ladestation	+ Borne
+Fjern ladestasjonen	Remove the charger	Ladestation entfernen	Supprimer la borne
+Ladepunkt-id	Charge point id	Ladepunkt-ID	Identifiant du point de charge
+slik ladestasjonen kaller seg	as the charger names itself	wie sich die Ladestation nennt	tel que la borne se nomme
+Kontakt	Connector	Anschluss	Connecteur
+Id-brikke ved fjernstart	Id tag of a remote start	Ausweis beim Fernstart	Badge d'un démarrage à distance
+Adresse i ladestasjonen	Address in the charger	Adresse in der Ladestation	Adresse dans la borne
+Sentralsystemets adresse i ladestasjonens OCPP-innstillinger: PLS-ens IP-adresse i stedet for <PLC>. Mange ladestasjoner tar adressen uten id-en og legger den til selv.	The central system's address in the charger's OCPP settings: the PLC's IP address instead of <PLC>. Many chargers take the address without the id and add it themselves.	Die Adresse des Zentralsystems in den OCPP-Einstellungen der Ladestation: die IP-Adresse der SPS statt <PLC>. Viele Ladestationen nehmen die Adresse ohne die Kennung und fügen sie selbst an.	L'adresse du système central dans les réglages OCPP de la borne : l'adresse IP de l'automate au lieu de <PLC>. Beaucoup de bornes prennent l'adresse sans l'identifiant et l'ajoutent elles-mêmes.
+Variabler i programmet	Variables in the program	Variablen im Programm	Variables dans le programme
+Standardnavn	Standard names	Standardnamen	Noms standard
+Gir hver variabel navn etter ladestasjonen: Ev1_LimitA, Ev1_Status …	Names every variable after the charger: Ev1_LimitA, Ev1_Status …	Benennt jede Variable nach der Ladestation: Ev1_LimitA, Ev1_Status …	Nomme chaque variable d'après la borne : Ev1_LimitA, Ev1_Status …
+Kopier deklarasjonene	Copy the declarations	Deklarationen kopieren	Copier les déclarations
+Variablene som ST, til å lime inn i programmets VAR … END_VAR.	The variables as ST, to paste into the program's VAR … END_VAR.	Die Variablen als ST, zum Einfügen in VAR … END_VAR des Programms.	Les variables en ST, à coller dans VAR … END_VAR du programme.
+Status: 0 ledig, 1 klargjør, 2 lader, 3 stoppet av laderen, 4 stoppet av bilen, 5 avslutter, 6 reservert, 7 utilgjengelig, 8 feil, −1 ikke tilkoblet. Under 6 A setter grensen ladingen på pause.	Status: 0 Available, 1 Preparing, 2 Charging, 3 Suspended by the charger, 4 Suspended by the car, 5 Finishing, 6 Reserved, 7 Unavailable, 8 Faulted, −1 not connected. Below 6 A the limit pauses charging.	Status: 0 frei, 1 vorbereitend, 2 lädt, 3 von der Ladestation pausiert, 4 vom Fahrzeug pausiert, 5 beendend, 6 reserviert, 7 nicht verfügbar, 8 Fehler, −1 nicht verbunden. Unter 6 A pausiert die Grenze das Laden.	État : 0 libre, 1 en préparation, 2 en charge, 3 suspendu par la borne, 4 suspendu par le véhicule, 5 en fin, 6 réservé, 7 indisponible, 8 en défaut, −1 non connecté. Sous 6 A, la limite met la charge en pause.
+Programmet setter den; ladestasjonen får den.	The program sets it; the charger gets it.	Das Programm setzt sie; die Ladestation erhält sie.	Le programme la règle ; la borne la reçoit.
+Ladestasjonen gir den; programmet leser den.	The charger gives it; the program reads it.	Die Ladestation liefert sie; das Programm liest sie.	La borne la fournit ; le programme la lit.
+ikke i bruk	not used	nicht verwendet	non utilisé
+Ikke i bruk	Not used	Nicht verwendet	Non utilisé
+PLS-en er et OCPP 1.6-sentralsystem: elbilladere kobler seg til den over nettet, programmet ser tilstand, effekt og økter, og setter strømgrensen og starter og stopper ladingen.	The PLC is an OCPP 1.6 central system: EV chargers connect to it over the network, the program sees their state, power and sessions, and sets their current limit and starts and stops charging.	Die SPS ist ein OCPP-1.6-Zentralsystem: Ladestationen für Elektroautos verbinden sich über das Netz mit ihr, das Programm sieht ihren Zustand, ihre Leistung und Sitzungen und setzt ihre Stromgrenze und startet und stoppt das Laden.	L'automate est un système central OCPP 1.6 : les bornes de recharge s'y connectent par le réseau, le programme voit leur état, leur puissance et leurs sessions, règle leur limite de courant et démarre et arrête la charge.
+Sentralsystem	Central system	Zentralsystem	Système central
+Hvem kan lade	Who may charge	Wer darf laden	Qui peut charger
+Ladestasjoner	Chargers	Ladestationen	Bornes
+Fjern OCPP fra denne PLS-en …	Remove OCPP from this PLC …	OCPP von dieser SPS entfernen …	Retirer OCPP de cet automate …
+Fjern OCPP-sentralsystemet	Remove the OCPP central system	OCPP-Zentralsystem entfernen	Retirer le système central OCPP
+Oppsettet og ladestasjonene slettes fra prosjektet; med neste opplasting slutter PLS-en å være sentralsystemet deres.	The setup and its chargers are deleted from the project; with the next upload the PLC stops being their central system.	Die Einrichtung und ihre Ladestationen werden aus dem Projekt gelöscht; mit dem nächsten Hochladen ist die SPS nicht mehr ihr Zentralsystem.	La configuration et ses bornes sont supprimées du projet ; au prochain chargement, l'automate cesse d'être leur système central.

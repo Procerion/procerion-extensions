@@ -1,0 +1,94 @@
+Adresse	Address	Adresse	Adresse
+Brukernavn (MQTT)	User name	Benutzername	Nom d'utilisateur
+Passord fra hemmeligheten	Password from the secret	Passwort aus dem Geheimnis	Mot de passe depuis le secret
+hemmelighetens navn	secret's name	Name des Geheimnisses	nom du secret
+Statusemne	Status topic	Status-Topic	Topic d'état
+Klient-ID	Client id	Client-ID	ID client
+Keepalive (MQTT)	Keepalive	Keepalive	Keepalive
+Tidsgrense	Timeout	Timeout	Délai
+Største melding	Largest message	Größte Nachricht	Plus grand message
+Enhetsnavn	Device name	Gerätename	Nom de l’appareil
+Område	Area	Bereich	Pièce
+valgfritt	optional	optional	facultatif
+Node-id	Node id	Node-ID	Id de nœud
+Gir PLS-en navn i Home Assistant; behold den når PLS-en får nytt navn, ellers kommer entitetene igjen med nye id-er.	Names this PLC in Home Assistant; keep it when the PLC is renamed, or the entities come again under new ids.	Benennt diese SPS in Home Assistant; behalten Sie sie, wenn die SPS umbenannt wird, sonst kommen die Entitäten mit neuen IDs wieder.	Nomme cet automate dans Home Assistant ; gardez-le quand l'automate est renommé, sinon les entités reviennent avec de nouveaux ids.
+Emner under	Topics under	Topics unter	Topics sous
+Discovery-prefiks	Discovery prefix	Discovery-Präfix	Préfixe de discovery
+Høyst hvert	At most every	Höchstens alle	Au plus toutes les
+En endret tilstand publiseres høyst så ofte.	A changed state is published at most this often.	Ein geänderter Zustand wird höchstens so oft veröffentlicht.	Un état modifié est publié au plus aussi souvent.
++ Fra programmet …	+ From the program …	+ Aus dem Programm …	+ Depuis le programme …
+Alle variabler Home Assistant kan vise, er i listen.	Every variable Home Assistant can show is in the list.	Jede Variable, die Home Assistant anzeigen kann, ist in der Liste.	Toutes les variables que Home Assistant peut afficher sont dans la liste.
+Legg til alle {}	Add all {}	Alle {} hinzufügen	Ajouter les {}
+Programmets egne variabler og de globale, navngitt fra kommentarene: Temp : REAL; (* Stue [°C] *)	The program's own variables and the global ones, named from their comments: Temp : REAL; (* Living room [°C] *)	Die eigenen Variablen des Programms und die globalen, benannt nach ihren Kommentaren: Temp : REAL; (* Wohnzimmer [°C] *)	Les variables propres du programme et les globales, nommées d'après leurs commentaires : Temp : REAL; (* Séjour [°C] *)
+Søk i variablene	Search the variables	Variablen durchsuchen	Rechercher dans les variables
++ Entitet	+ Entity	+ Entität	+ Entité
+Ny entitet	New entity	Neue Entität	Nouvelle entité
++ Termostat	+ Thermostat	+ Thermostat	+ Thermostat
+Et rom: temperaturen, settpunktet Home Assistant setter, og eventuelt varme og av/på	A room: its temperature, the setpoint Home Assistant sets, and optionally heating and on/off	Ein Raum: seine Temperatur, der Sollwert, den Home Assistant setzt, und optional Heizung und Ein/Aus	Une pièce : sa température, la consigne que Home Assistant règle, et éventuellement le chauffage et marche/arrêt
+Rom	Room	Raum	Pièce
+{} entiteter	{} entities	{} Entitäten	{} entités
+Home Assistant tar bare disse enhetene for klassen.	Home Assistant takes only these units for the class.	Home Assistant akzeptiert für die Klasse nur diese Einheiten.	Home Assistant n'accepte que ces unités pour la classe.
+measurement: en verdi nå (vises som graf med statistikk); total_increasing: en måler som bare teller opp (energi).	measurement: a value now (shown as a graph with statistics); total_increasing: a meter that only counts up (energy).	measurement: ein aktueller Wert (als Graph mit Statistik); total_increasing: ein Zähler, der nur aufwärts zählt (Energie).	measurement : une valeur actuelle (affichée en graphique avec statistiques) ; total_increasing : un compteur qui ne fait que monter (énergie).
+Entitetens id under node-id-en: a–z, 0–9 og '_'. Home Assistant kjenner entiteten på den.	The entity's id under the node id: a–z, 0–9 and '_'. Home Assistant knows the entity by it.	Die ID der Entität unter der Node-ID: a–z, 0–9 und '_'. Home Assistant erkennt die Entität daran.	L'id de l'entité sous l'id de nœud : a–z, 0–9 et '_'. Home Assistant reconnaît l'entité par lui.
+Fjern	Remove	Entfernen	Supprimer
+PLS-en melder entitetene til Home Assistant med MQTT discovery: de dukker opp av seg selv under MQTT-integrasjonen, med tilstandene sine, og det Home Assistant setter, sjekkes mot grensene her før programmet får det.	The PLC announces the entities to Home Assistant by MQTT discovery: they appear under the MQTT integration by themselves, with their states, and what Home Assistant sets is checked against the limits here before the program gets it.	Die SPS meldet die Entitäten per MQTT Discovery an Home Assistant: Sie erscheinen von selbst unter der MQTT-Integration, mit ihren Zuständen, und was Home Assistant setzt, wird hier gegen die Grenzen geprüft, bevor das Programm es bekommt.	L'automate annonce les entités à Home Assistant par MQTT discovery : elles apparaissent d'elles-mêmes sous l'intégration MQTT, avec leurs états, et ce que Home Assistant règle est vérifié ici par rapport aux limites avant que le programme le reçoive.
+MQTT-megler	MQTT broker	MQTT-Broker	Broker MQTT
+Stopp meldingen til Home Assistant	Stop announcing to Home Assistant	Anmeldung an Home Assistant beenden	Arrêter d'annoncer à Home Assistant
+Slett	Delete	Löschen	Supprimer
+Avbryt	Cancel	Abbrechen	Annuler
+{} entiteter har ingen variabel ennå: de sendes ikke til PLS-en før de får en.	{} entities have no variable yet: they are not sent to the PLC until they get one.	{} Entitäten haben noch keine Variable: Sie werden erst an die SPS gesendet, wenn sie eine haben.	{} entités n'ont pas encore de variable : elles ne sont envoyées à l'automate qu'une fois qu'elles en ont une.
+Navn	Name	Name	Nom
+Art	Kind	Art	Genre
+Variabel	Variable	Variable	Variable
+Enhet	Unit	Einheit	Unité
+Klasse	Class	Klasse	Classe
+Grenser	Limits	Grenzen	Limites
+Id	Id	Id	Id
+Sensor	Sensor	Sensor	Capteur
+Binær sensor	Binary sensor	Binärsensor	Capteur binaire
+Bryter	Switch	Schalter	Interrupteur
+Tall	Number	Zahl	Nombre
+Valgliste	Select	Auswahlliste	Liste de choix
+Knapp	Button	Schaltfläche	Bouton
+Termostat	Thermostat	Thermostat	Thermostat
+Settpunkt	Setpoint	Sollwert	Consigne
+Varme	Heating	Heizung	Chauffage
+Av/på	On/off	Ein/Aus	Marche/arrêt
+Det lagrede oppsettet kan ikke leses ({}); et nytt vises.	The saved setup cannot be read ({}); a new one is shown.	Die gespeicherte Einrichtung ist nicht lesbar ({}); eine neue wird gezeigt.	La configuration enregistrée est illisible ({}) ; une nouvelle est affichée.
+Studio fikk ikke oppsettet: {}	Studio did not get the setup: {}	Studio hat die Einrichtung nicht erhalten: {}	Studio n'a pas reçu la configuration : {}
+MQTT-megleren Home Assistant bruker: mqtt://vert:1883, eller mqtts:// med TLS.	The MQTT broker Home Assistant uses: mqtt://host:1883, or mqtts:// with TLS.	Der MQTT-Broker, den Home Assistant nutzt: mqtt://host:1883, oder mqtts:// mit TLS.	Le broker MQTT qu'utilise Home Assistant : mqtt://hôte:1883, ou mqtts:// avec TLS.
+Passordet ligger på PLS-en, aldri i prosjektet: lagre det i Studio under Datakilder → På PLS-en → Hemmeligheter på PLS-en, med dette navnet.	The password is kept on the PLC, never in the project: save it in Studio under Data Sources → On the PLC → Secrets on the PLC, with this name.	Das Passwort liegt auf der SPS, nie im Projekt: Speichern Sie es in Studio unter Datenquellen → Auf der SPS → Geheimnisse auf der SPS, mit diesem Namen.	Le mot de passe reste sur l'automate, jamais dans le projet : enregistrez-le dans Studio sous Sources de données → Sur l'automate → Secrets sur l'automate, avec ce nom.
+PLS-en holder «online» her mens verdiene er ferske, og «offline» ellers; da viser Home Assistant entitetene som utilgjengelige.	The PLC keeps «online» here while its values are fresh and «offline» when not; Home Assistant shows the entities as unavailable then.	Die SPS hält hier «online», solange ihre Werte aktuell sind, sonst «offline»; dann zeigt Home Assistant die Entitäten als nicht verfügbar.	L'automate garde « online » ici tant que ses valeurs sont fraîches, sinon « offline » ; Home Assistant affiche alors les entités comme indisponibles.
+Flere MQTT-innstillinger	More MQTT settings	Weitere MQTT-Einstellungen	Plus de réglages MQTT
+lages av PLS-en	made by the PLC	von der SPS erzeugt	créé par l'automate
+Meglerens CA (PEM)	The broker's CA (PEM)	CA des Brokers (PEM)	AC du broker (PEM)
+tomt: de offentlige rotsertifikatene	empty: the public roots	leer: die öffentlichen Wurzeln	vide : les racines publiques
+Studio har ikke gitt programmets variabler ennå.	Studio has not given the program's variables yet.	Studio hat die Variablen des Programms noch nicht übergeben.	Studio n'a pas encore transmis les variables du programme.
+Fjernet fra prosjektet. Lukk vinduet.	Removed from the project. Close the window.	Aus dem Projekt entfernt. Schließen Sie das Fenster.	Retiré du projet. Fermez la fenêtre.
+Gir Studio endringen …	Giving Studio the change …	Übergibt die Änderung an Studio …	Transmission de la modification à Studio …
+Studio har oppsettet; det går til PLS-en med neste bygg og opplasting. Lagre prosjektet i Studio.	Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio.	Studio hat die Einrichtung; sie geht mit dem nächsten Build und Hochladen auf die SPS. Speichern Sie das Projekt in Studio.	Studio a la configuration ; elle part vers l'automate au prochain build et téléversement. Enregistrez le projet dans Studio.
+· Variablene er de deklarerte: bygg programmet for hele listen.	· The variables are the declared ones: build the program for the full list.	· Die Variablen sind die deklarierten: Bauen Sie das Programm für die ganze Liste.	· Les variables sont celles déclarées : compilez le programme pour la liste complète.
+Enheten i Home Assistant	Device in Home Assistant	Gerät in Home Assistant	Appareil dans Home Assistant
+Entiteter	Entities	Entitäten	Entités
+Fjern Home Assistant fra denne PLS-en …	Remove Home Assistant from this PLC …	Home Assistant von dieser SPS entfernen …	Retirer Home Assistant de cet automate …
+Oppsettet og entitetene slettes fra prosjektet. Home Assistant beholder entitetene den allerede har funnet, til enheten slettes der (Innstillinger → Enheter og tjenester → MQTT).	The setup and its entities are deleted from the project. Home Assistant keeps the entities it has already found until the device is deleted there (Settings → Devices & services → MQTT).	Die Einrichtung und ihre Entitäten werden aus dem Projekt gelöscht. Home Assistant behält die bereits gefundenen Entitäten, bis das Gerät dort gelöscht wird (Einstellungen → Geräte & Dienste → MQTT).	La configuration et ses entités sont supprimées du projet. Home Assistant garde les entités déjà trouvées jusqu'à ce que l'appareil y soit supprimé (Paramètres → Appareils et services → MQTT).
+Home Assistant-oppsettet kan ikke leses: {}	Home Assistant's setup cannot be read: {}	Die Einrichtung von Home Assistant ist nicht lesbar: {}	La configuration de Home Assistant est illisible : {}
+Home Assistant: {}	Home Assistant: {}	Home Assistant: {}	Home Assistant : {}
+Home Assistant: {} ({}) finnes ikke i programmet.	Home Assistant: {} ({}) is not in the program.	Home Assistant: {} ({}) ist nicht im Programm.	Home Assistant : {} ({}) n'est pas dans le programme.
+Lukk	Close	Schließen	Fermer
+Lagt til: {} ({}).	Added: {} ({}).	Hinzugefügt: {} ({}).	Ajouté : {} ({}).
+Finnes allerede i Home Assistant: {} ({}).	Already in Home Assistant: {} ({}).	Schon in Home Assistant: {} ({}).	Déjà dans Home Assistant : {} ({}).
+{} : {} kan ikke vises i Home Assistant: bare BOOL, tall og STRING kan det.	{} : {} cannot be shown in Home Assistant: only BOOL, numbers and STRING can.	{} : {} kann in Home Assistant nicht gezeigt werden: nur BOOL, Zahlen und STRING.	{} : {} ne peut pas être affiché dans Home Assistant : seuls BOOL, les nombres et STRING le peuvent.
+{} ble ikke lagt til: Home Assistant tar høyst {} entiteter fra én PLS.	{} was not added: Home Assistant takes at most {} entities from one PLC.	{} wurde nicht hinzugefügt: Home Assistant nimmt höchstens {} Entitäten von einer SPS.	{} n'a pas été ajouté : Home Assistant prend au plus {} entités d'un automate.
+Ser etter megleren på nettverket …	Looking for the broker on the network …	Suche den Broker im Netzwerk …	Recherche du broker sur le réseau …
+Ingenting meldte seg på dette nettverket. Søket går ikke gjennom rutere: skriv megleradressen selv, ofte adressen til Home Assistant med port 1883.	Nothing announced itself on this network. The search does not cross routers: give the broker's address by hand, often the address of Home Assistant with port 1883.	In diesem Netzwerk hat sich nichts gemeldet. Die Suche geht nicht über Router: Geben Sie die Adresse des Brokers selbst ein, oft die Adresse von Home Assistant mit Port 1883.	Rien ne s'est annoncé sur ce réseau. La recherche ne traverse pas les routeurs : saisissez l'adresse du broker vous-même, souvent celle de Home Assistant avec le port 1883.
+I bruk	In use	In Verwendung	Utilisé
+Bruk	Use	Verwenden	Utiliser
+Finn på nettverket	Find on the network	Im Netzwerk suchen	Chercher sur le réseau
+Spør nettverket med multicast DNS etter MQTT-meglere og Home Assistant, slik en skriver blir funnet.	Asks the network by multicast DNS for MQTT brokers and Home Assistant, as a printer is found.	Fragt das Netzwerk per Multicast-DNS nach MQTT-Brokern und Home Assistant, so wie ein Drucker gefunden wird.	Interroge le réseau par DNS multicast pour trouver les brokers MQTT et Home Assistant, comme on trouve une imprimante.
+Nettverket kunne ikke spørres: {}	The network could not be asked: {}	Das Netzwerk konnte nicht gefragt werden: {}	Le réseau n'a pas pu être interrogé : {}
+MQTT-megler «{}»	MQTT broker «{}»	MQTT-Broker «{}»	Broker MQTT « {} »
+MQTT-megler med TLS «{}»	MQTT broker with TLS «{}»	MQTT-Broker mit TLS «{}»	Broker MQTT avec TLS « {} »
+Home Assistant «{}» med megleren sin	Home Assistant «{}» with its broker	Home Assistant «{}» mit seinem Broker	Home Assistant « {} » avec son broker
+Home Assistant «{}» ({}): ingen megler svarer på port 1883. Installer og start tillegget «Mosquitto broker» i Home Assistant.	Home Assistant «{}» ({}): no broker answers on port 1883. Install and start the add-on «Mosquitto broker» in Home Assistant.	Home Assistant «{}» ({}): Auf Port 1883 antwortet kein Broker. Installieren und starten Sie das Add-on «Mosquitto broker» in Home Assistant.	Home Assistant « {} » ({}) : aucun broker ne répond sur le port 1883. Installez et démarrez le module « Mosquitto broker » dans Home Assistant.
+{}: PLS-en får IP-adressen, siden den ikke alltid finner .local-navn. Gi meglerens maskin en fast adresse i ruteren.	{}: the PLC gets the IP address, since it does not always find .local names. Give the broker's computer a fixed address in the router.	{}: Die SPS bekommt die IP-Adresse, da sie .local-Namen nicht immer findet. Geben Sie dem Rechner des Brokers im Router eine feste Adresse.	{} : l'automate reçoit l'adresse IP, car il ne trouve pas toujours les noms .local. Donnez une adresse fixe à la machine du broker dans le routeur.

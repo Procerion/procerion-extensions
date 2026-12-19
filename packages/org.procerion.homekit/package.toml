@@ -1,0 +1,44 @@
+# An extension for the PLC (plugin API v1.44): the service procerion-homekit, which the runtime
+# starts beside itself. It makes the PLC a HomeKit bridge on the local network: the Home app pairs
+# with it by its setup code, shows the program's variables as accessories and sets those you
+# allow; its setup tool runs in Studio. Built with scripts/build-homekit-extension.ps1 into
+# bin/service/<platform>/; Studio installs it on the PLC when a program uses it.
+schema_version = 1
+id = "org.procerion.homekit"
+name = "Apple Home"
+version = "0.1.0"
+kind = "service"
+status = "service-ready"
+
+[service]
+program = "procerion-homekit"
+description = "Makes the PLC a HomeKit bridge: the Home app on an iPhone, iPad or Mac shows the program's variables as switches, lights, sensors, thermostats and blinds, and sets those you allow."
+
+# The setup tool: Studio starts it from the PLC's extension row (a window with the bridge, its
+# setup code and the accessories), and without a window when the program is built.
+[service.setup]
+executables = { windows = "bin/setup/windows-x86_64/procerion-homekit-setup.exe", linux = "bin/setup/linux-x86_64/procerion-homekit-setup" }
+arguments = ["--setup", "{setup}", "--language", "{language}"]
+build_arguments = ["--build", "{setup}", "--language", "{language}"]
+
+# «Show in Apple Home» on a variable in Studio: opens the tool with the variable, which adds it as
+# an accessory or shows the accessory that has it.
+[service.setup.offer]
+label = "Show in Apple Home"
+types = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "BYTE", "WORD", "DWORD", "REAL", "LREAL"]
+
+[service.setup.offer.i18n]
+nb = "Vis i Apple Hjem"
+de = "In Apple Home zeigen"
+fr = "Afficher dans Apple Maison"
+
+[i18n.nb]
+name = "Apple Hjem"
+description = "Gjør PLS-en til en HomeKit-bro: Hjem-appen på iPhone, iPad eller Mac viser programmets variabler som brytere, lys, følere, termostater og persienner, og setter dem du tillater."
+
+[i18n.de]
+description = "Macht die SPS zu einer HomeKit-Bridge: Die Home-App auf iPhone, iPad oder Mac zeigt die Variablen des Programms als Schalter, Lichter, Sensoren, Thermostate und Beschattungen und setzt die freigegebenen."
+
+[i18n.fr]
+name = "Apple Maison"
+description = "Fait de l'automate un pont HomeKit : l'app Maison sur iPhone, iPad ou Mac affiche les variables du programme comme interrupteurs, lumières, capteurs, thermostats et stores, et règle celles que vous autorisez."

@@ -1,0 +1,36 @@
+# An extension for the PLC (plugin API v1.44): the service procerion-ocpp, which the runtime
+# starts beside itself. It makes the PLC an OCPP 1.6J central system: EV chargers connect to it
+# over WebSocket, the program sees their state, meter values and sessions, and sets their current
+# limit and starts and stops charging; its setup tool runs in Studio. Built with
+# scripts/build-ocpp-extension.ps1 into bin/service/<platform>/; Studio installs it on the PLC when
+# a program uses it.
+schema_version = 1
+id = "org.procerion.ocpp"
+name = "OCPP central system"
+version = "0.2.0"
+kind = "service"
+status = "service-ready"
+
+[service]
+program = "procerion-ocpp"
+description = "Makes the PLC an OCPP 1.6 central system for EV chargers: the program sees each charger's state, power, meter and sessions, and sets its current limit and starts and stops charging."
+
+# The setup tool: Studio starts it from the PLC's extension row (a window with the central system,
+# the id tags and the chargers with their variables), and without a window when the program is
+# built.
+[service.setup]
+executables = { windows = "bin/setup/windows-x86_64/procerion-ocpp-setup.exe", linux = "bin/setup/linux-x86_64/procerion-ocpp-setup" }
+arguments = ["--setup", "{setup}", "--language", "{language}"]
+build_arguments = ["--build", "{setup}", "--language", "{language}"]
+
+[i18n.nb]
+name = "OCPP-sentralsystem"
+description = "Gjør PLS-en til et OCPP 1.6-sentralsystem for elbilladere: programmet ser hver laders tilstand, effekt, måler og økter, og setter strømgrensen og starter og stopper ladingen."
+
+[i18n.de]
+name = "OCPP-Zentralsystem"
+description = "Macht die SPS zu einem OCPP-1.6-Zentralsystem für Ladestationen: Das Programm sieht Zustand, Leistung, Zähler und Sitzungen jeder Ladestation, setzt ihre Stromgrenze und startet und stoppt das Laden."
+
+[i18n.fr]
+name = "Système central OCPP"
+description = "Fait de l'automate un système central OCPP 1.6 pour bornes de recharge : le programme voit l'état, la puissance, le compteur et les sessions de chaque borne, règle sa limite de courant et démarre et arrête la charge."
