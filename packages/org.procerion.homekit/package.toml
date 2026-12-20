@@ -17,7 +17,7 @@ description = "Makes the PLC a HomeKit bridge: the Home app on an iPhone, iPad o
 # The setup tool: Studio starts it from the PLC's extension row (a window with the bridge, its
 # setup code and the accessories), and without a window when the program is built.
 [service.setup]
-executables = { windows = "bin/setup/windows-x86_64/procerion-homekit-setup.exe", linux = "bin/setup/linux-x86_64/procerion-homekit-setup" }
+executables = { windows = "bin/setup/windows-x86_64/procerion-homekit-setup.exe", linux = "bin/setup/linux-x86_64/procerion-homekit-setup", macos = "bin/setup/macos-aarch64/procerion-homekit-setup" }
 arguments = ["--setup", "{setup}", "--language", "{language}"]
 build_arguments = ["--build", "{setup}", "--language", "{language}"]
 

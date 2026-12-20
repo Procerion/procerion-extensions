@@ -19,7 +19,7 @@ description = "Makes the PLC an OCPP 1.6 central system for EV chargers: the pro
 # the id tags and the chargers with their variables), and without a window when the program is
 # built.
 [service.setup]
-executables = { windows = "bin/setup/windows-x86_64/procerion-ocpp-setup.exe", linux = "bin/setup/linux-x86_64/procerion-ocpp-setup" }
+executables = { windows = "bin/setup/windows-x86_64/procerion-ocpp-setup.exe", linux = "bin/setup/linux-x86_64/procerion-ocpp-setup", macos = "bin/setup/macos-aarch64/procerion-ocpp-setup" }
 arguments = ["--setup", "{setup}", "--language", "{language}"]
 build_arguments = ["--build", "{setup}", "--language", "{language}"]
 

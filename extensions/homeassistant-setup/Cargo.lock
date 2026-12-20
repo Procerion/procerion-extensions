@@ -2304,7 +2304,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.326#eccb2982b18b4dbc6882e0016e18c31652e7a0c4"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.327#7cb30a5f9c71470b33100b10bff02113f275b02d"
 dependencies = [
  "procerion-i18n",
  "serde",
@@ -2402,7 +2402,7 @@ dependencies = [
 [[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.326#eccb2982b18b4dbc6882e0016e18c31652e7a0c4"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.327#7cb30a5f9c71470b33100b10bff02113f275b02d"
 dependencies = [
  "egui",
 ]

@@ -6,6 +6,10 @@
 # -NoArm builds only for this computer.
 param([switch]$NoArm)
 $ErrorActionPreference = 'Stop'
+# This computer as the packages name it: windows-x86_64, linux-x86_64, macos-aarch64 or macos-x86_64.
+$hostTarget = if ($IsMacOS) {
+    if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64') { 'macos-aarch64' } else { 'macos-x86_64' }
+} else { 'linux-x86_64' }
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $target = 'armv7-unknown-linux-gnueabihf'
 $glibc = '2.28'
@@ -19,7 +23,7 @@ try {
         $here = Join-Path $bin 'service/windows-x86_64'
         $name = 'procerion-homeassistant.exe'
     } else {
-        $here = Join-Path $bin 'service/linux-x86_64'
+        $here = Join-Path $bin "service/$hostTarget"
         $name = 'procerion-homeassistant'
     }
     New-Item -ItemType Directory -Path $here -Force | Out-Null
@@ -31,7 +35,7 @@ try {
         $setup = Join-Path $bin 'setup/windows-x86_64'
         $tool = 'procerion-homeassistant-setup.exe'
     } else {
-        $setup = Join-Path $bin 'setup/linux-x86_64'
+        $setup = Join-Path $bin "setup/$hostTarget"
         $tool = 'procerion-homeassistant-setup'
     }
     New-Item -ItemType Directory -Path $setup -Force | Out-Null
