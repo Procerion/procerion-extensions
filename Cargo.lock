@@ -9,6 +9,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base64"
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -221,8 +227,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.327#7cb30a5f9c71470b33100b10bff02113f275b02d"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.341#240325a311b7eb2865571c647ed05c204c2ca782"
 dependencies = [
+ "base64",
  "procerion-i18n",
  "serde",
  "serde_json",
@@ -275,7 +282,7 @@ dependencies = [
 [[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.327#7cb30a5f9c71470b33100b10bff02113f275b02d"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.341#240325a311b7eb2865571c647ed05c204c2ca782"
 
 [[package]]
 name = "procerion-ocpp"
