@@ -1,0 +1,33 @@
+# The PLC part of an OpenECraft project into Procerion Logic Studio (Studio 0.999.349): cards,
+# channels, addresses, tag names and texts. The tool asks OpenECraft's own command line
+# (openecraft-cli, installed with OpenECraft) and changes nothing in the project. Built with
+# scripts/build-openecraft-extension.ps1.
+schema_version = 1
+id = "org.procerion.openecraft"
+name = "OpenECraft"
+version = "0.2.0"
+kind = "tools"
+status = "tools-ready"
+
+[i18n.nb]
+name = "OpenECraft"
+
+[[tools]]
+id = "import"
+name = "OpenECraft"
+description = "Reads the PLC stations, I/O cards and channels of an OpenECraft project for the import of an electrical design. Needs OpenECraft on this computer."
+scope = "design"
+files = ["oec", "oecproj", "oecp"]
+# A project folder and a split project: the files beside the chosen one are the project.
+folders = ["oecproj", "oecp"]
+arguments = ["--input", "{input}", "--output", "{output}", "--language", "{language}"]
+executables = { windows = "bin/windows-x86_64/procerion-openecraft.exe", linux = "bin/linux-x86_64/procerion-openecraft", macos = "bin/macos-aarch64/procerion-openecraft" }
+
+[tools.i18n.nb]
+description = "Leser PLS-stasjonene, I/O-kortene og kanalene i et OpenECraft-prosjekt for import av elektrisk prosjektering. Krever OpenECraft på denne maskinen."
+
+[tools.i18n.de]
+description = "Liest die SPS-Stationen, E/A-Karten und Kanäle eines OpenECraft-Projekts für den Import einer Elektroplanung. Benötigt OpenECraft auf diesem Computer."
+
+[tools.i18n.fr]
+description = "Lit les stations d'automate, les cartes d'E/S et les canaux d'un projet OpenECraft pour l'import d'une étude électrique. Nécessite OpenECraft sur cet ordinateur."

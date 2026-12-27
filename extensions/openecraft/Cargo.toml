@@ -1,0 +1,12 @@
+[package]
+name = "procerion-openecraft"
+description = "Reads the PLC part of an OpenECraft project (stations, I/O cards, channels, addresses, tag names and texts) with OpenECraft's own command line and writes it as Procerion's electrical design, for the import in Procerion Logic Studio"
+version = "0.2.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.358" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.358" }
+serde_json = "=1.0.157"

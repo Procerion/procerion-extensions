@@ -1,5 +1,4 @@
 //! The window: the central system, the id tags and the chargers with their variables.
-use crate::theme;
 use eframe::egui;
 use plc_runtime_client::extension_setup::{
     self as exchange, ProgramVariables, SetupRequest, SetupResult,
@@ -7,12 +6,15 @@ use plc_runtime_client::extension_setup::{
 use procerion_i18n::{format, tr};
 use procerion_ocpp::setup;
 use procerion_ocpp::{ChargePoint, Config, Point, Role, MAX_CHARGE_POINTS};
+use procerion_ui::{self as ui, field, hint, note};
 use std::path::PathBuf;
 use std::time::{Duration, Instant, SystemTime};
 
 /// How long a change waits before it goes to Studio, so typing is one write.
 const SETTLE: Duration = Duration::from_millis(300);
 const LOOK: Duration = Duration::from_secs(1);
+/// From this width a charger has its variables beside its own fields.
+const SIDE_BY_SIDE: f32 = 860.0;
 
 pub struct App {
     folder: PathBuf,
@@ -124,13 +126,13 @@ impl App {
                 ui.add(egui::DragValue::new(&mut setup.port).range(1..=65535));
                 ui.end_row();
                 ui.label(tr("Password from the secret"));
-                ui.horizontal(|ui| {
+                ui.vertical(|ui| {
                     ui.add(
-                        egui::TextEdit::singleline(&mut setup.password_secret)
+                        field(&mut setup.password_secret)
                             .desired_width(200.0)
-                            .hint_text(tr("none")),
+                            .hint_text(hint(tr("none"))),
                     );
-                    ui.weak(tr("The password is kept on the PLC only: save it in Studio under Data sources → Secrets on the PLC."));
+                    note(ui, tr("The password is kept on the PLC only: save it in Studio under Data sources → Secrets on the PLC."));
                 });
                 ui.end_row();
                 ui.label(tr("Heartbeat"));
@@ -147,7 +149,7 @@ impl App {
                             .range(0..=3600)
                             .suffix(" s"),
                     );
-                    ui.weak(tr("0: the charger's own setting"));
+                    note(ui, tr("0: the charger's own setting"));
                 });
                 ui.end_row();
                 ui.label(tr("Meter without a car every"));
@@ -157,7 +159,7 @@ impl App {
                             .range(0..=86_400)
                             .suffix(" s"),
                     );
-                    ui.weak(tr("0: the charger's own setting"));
+                    note(ui, tr("0: the charger's own setting"));
                 });
                 ui.end_row();
                 ui.label(tr("Look at the values every"));
@@ -194,9 +196,10 @@ impl App {
                     .map(str::to_owned)
                     .collect();
             }
-            ui.weak(tr(
-                "A remote start from the program always may, with the charger's own id tag.",
-            ));
+            note(
+                ui,
+                tr("A remote start from the program always may, with the charger's own id tag."),
+            );
         }
     }
 
@@ -207,16 +210,19 @@ impl App {
         let mut remove = None;
         for (i, charge_point) in self.setup.charge_points.iter_mut().enumerate() {
             ui.push_id(("charger", i), |ui| {
-                egui::Frame::group(ui.style()).show(ui, |ui| {
-                    if charger(ui, charge_point, variables, filter, port) {
-                        remove = Some(i);
-                    }
-                });
+                if charger(ui, charge_point, variables, filter, port) {
+                    remove = Some(i);
+                }
             });
-            ui.add_space(6.0);
         }
         if let Some(i) = remove {
             self.setup.charge_points.remove(i);
+        }
+        if self.setup.charge_points.is_empty() {
+            note(
+                ui,
+                tr("No chargers yet. Add one, and give it the address shown on its card."),
+            );
         }
         let room = self.setup.charge_points.len() < MAX_CHARGE_POINTS;
         if ui
@@ -239,29 +245,44 @@ fn charger(
     port: u16,
 ) -> bool {
     let mut remove = false;
-    ui.horizontal(|ui| {
-        ui.strong(&charge_point.name);
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui
-                .small_button("×")
-                .on_hover_text(tr("Remove the charger"))
-                .clicked()
-            {
-                remove = true;
+    let title = match charge_point.name.trim() {
+        "" => tr("Charger").to_owned(),
+        name => name.to_owned(),
+    };
+    ui::card_with(
+        ui,
+        &title,
+        |ui| remove = ui::cross(ui, tr("Remove the charger")).clicked(),
+        |ui| {
+            if ui.available_width() < SIDE_BY_SIDE {
+                charger_fields(ui, charge_point, port);
+                ui.add_space(6.0);
+                charger_variables(ui, charge_point, variables, filter);
+            } else {
+                ui.columns(2, |sides| {
+                    charger_fields(&mut sides[0], charge_point, port);
+                    charger_variables(&mut sides[1], charge_point, variables, filter);
+                });
             }
-        });
-    });
+            note(ui, tr("Status: 0 Available, 1 Preparing, 2 Charging, 3 Suspended by the charger, 4 Suspended by the car, 5 Finishing, 6 Reserved, 7 Unavailable, 8 Faulted, −1 not connected. Below 6 A the limit pauses charging."));
+        },
+    );
+    remove
+}
+
+/// What the charger is called and how it reaches the PLC.
+fn charger_fields(ui: &mut egui::Ui, charge_point: &mut ChargePoint, port: u16) {
     egui::Grid::new("charger")
         .num_columns(2)
         .spacing([12.0, 6.0])
         .show(ui, |ui| {
             ui.label(tr("Name"));
-            ui.add(egui::TextEdit::singleline(&mut charge_point.name).desired_width(200.0));
+            ui.add(field(&mut charge_point.name).desired_width(200.0));
             ui.end_row();
             ui.label(tr("Charge point id"));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut charge_point.id).desired_width(200.0));
-                ui.weak(tr("as the charger names itself"));
+                ui.add(field(&mut charge_point.id).desired_width(200.0));
+                note(ui, tr("as the charger names itself"));
             });
             ui.end_row();
             ui.label(tr("Connector"));
@@ -269,14 +290,14 @@ fn charger(
             ui.end_row();
             ui.label(tr("Id tag of a remote start"));
             ui.add(
-                egui::TextEdit::singleline(&mut charge_point.id_tag)
+                field(&mut charge_point.id_tag)
                     .desired_width(200.0)
-                    .hint_text(procerion_ocpp::DEFAULT_ID_TAG),
+                    .hint_text(hint(procerion_ocpp::DEFAULT_ID_TAG)),
             );
             ui.end_row();
             ui.label(tr("Address in the charger"));
             let address = format!("ws://<PLC>:{port}/ocpp/{}", charge_point.id.trim());
-            ui.horizontal(|ui| {
+            ui.vertical(|ui| {
                 ui.monospace(&address).on_hover_text(tr(
                     "The central system's address in the charger's OCPP settings: the PLC's IP address instead of <PLC>. Many chargers take the address without the id and add it themselves.",
                 ));
@@ -286,44 +307,52 @@ fn charger(
             });
             ui.end_row();
         });
-    egui::CollapsingHeader::new(tr("Variables in the program"))
-        .default_open(true)
+}
+
+/// The program's variables for the charger, a role on each row.
+fn charger_variables(
+    ui: &mut egui::Ui,
+    charge_point: &mut ChargePoint,
+    variables: &ProgramVariables,
+    filter: &mut String,
+) {
+    ui::column(ui, tr("Variables in the program"));
+    egui::Grid::new("roles")
+        .num_columns(3)
+        .spacing([10.0, 4.0])
+        .striped(true)
         .show(ui, |ui| {
-            egui::Grid::new("roles")
-                .num_columns(3)
-                .spacing([10.0, 4.0])
-                .striped(true)
-                .show(ui, |ui| {
-                    for role in procerion_ocpp::Role::ALL {
-                        role_row(ui, role, charge_point, variables, filter);
-                    }
-                });
-            ui.horizontal_wrapped(|ui| {
-                if ui
-                    .button(tr("Standard names"))
-                    .on_hover_text(tr("Names every variable after the charger: Ev1_LimitA, Ev1_Status …"))
-                    .clicked()
-                {
-                    let prefix = charge_point
-                        .points
-                        .get(&Role::Limit)
-                        .and_then(|p| p.path.strip_suffix("_LimitA"))
-                        .filter(|p| !p.is_empty() && !p.contains('.'))
-                        .unwrap_or("Ev1")
-                        .to_owned();
-                    charge_point.points = setup::standard_points(&prefix);
-                }
-                if ui
-                    .button(tr("Copy the declarations"))
-                    .on_hover_text(tr("The variables as ST, to paste into the program's VAR … END_VAR."))
-                    .clicked()
-                {
-                    ui.ctx().copy_text(setup::declarations(charge_point));
-                }
-            });
-            ui.weak(tr("Status: 0 Available, 1 Preparing, 2 Charging, 3 Suspended by the charger, 4 Suspended by the car, 5 Finishing, 6 Reserved, 7 Unavailable, 8 Faulted, −1 not connected. Below 6 A the limit pauses charging."));
+            for role in procerion_ocpp::Role::ALL {
+                role_row(ui, role, charge_point, variables, filter);
+            }
         });
-    remove
+    ui.horizontal_wrapped(|ui| {
+        if ui
+            .button(tr("Standard names"))
+            .on_hover_text(tr(
+                "Names every variable after the charger: Ev1_LimitA, Ev1_Status …",
+            ))
+            .clicked()
+        {
+            let prefix = charge_point
+                .points
+                .get(&Role::Limit)
+                .and_then(|p| p.path.strip_suffix("_LimitA"))
+                .filter(|p| !p.is_empty() && !p.contains('.'))
+                .unwrap_or("Ev1")
+                .to_owned();
+            charge_point.points = setup::standard_points(&prefix);
+        }
+        if ui
+            .button(tr("Copy the declarations"))
+            .on_hover_text(tr(
+                "The variables as ST, to paste into the program's VAR … END_VAR.",
+            ))
+            .clicked()
+        {
+            ui.ctx().copy_text(setup::declarations(charge_point));
+        }
+    });
 }
 
 /// One role's variable: the text, the path with its picker, and the type.
@@ -347,9 +376,9 @@ fn role_row(
     });
     ui.horizontal(|ui| {
         ui.add(
-            egui::TextEdit::singleline(&mut point.path)
+            field(&mut point.path)
                 .desired_width(200.0)
-                .hint_text(tr("not used")),
+                .hint_text(hint(tr("not used"))),
         );
         ui.push_id(role.standard().0, |ui| {
             ui.menu_button("…", |ui| {
@@ -357,7 +386,7 @@ fn role_row(
                     ui.label(tr("Studio has not given the program's variables yet."));
                     return;
                 }
-                ui.add(egui::TextEdit::singleline(filter).hint_text(tr("Search the variables")));
+                ui.add(field(filter).hint_text(hint(tr("Search the variables"))));
                 let wanted = filter.to_ascii_lowercase();
                 egui::ScrollArea::vertical()
                     .max_height(300.0)
@@ -387,7 +416,7 @@ fn role_row(
                     });
             });
         });
-        if !point.path.is_empty() && ui.small_button("×").on_hover_text(tr("Not used")).clicked() {
+        if !point.path.is_empty() && ui::cross(ui, tr("Not used")).clicked() {
             point.path.clear();
         }
     });
@@ -399,16 +428,21 @@ fn role_row(
         point.kind = variable.kind.to_ascii_uppercase();
     }
     if !point.path.trim().is_empty() && !role.fits(&point.kind) {
-        ui.colored_label(theme::error(), &point.kind);
+        ui.colored_label(ui::error(), &point.kind);
     } else {
-        ui.weak(&point.kind);
+        note(ui, &point.kind);
     }
     ui.end_row();
 }
 
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        theme::follow(ctx);
+        self.frame(ctx);
+    }
+}
+
+impl App {
+    fn frame(&mut self, ctx: &egui::Context) {
         if self.looked_at.elapsed() >= LOOK {
             // Studio removes the folder when it closes or the setup is gone from the project.
             if !self.folder.is_dir() {
@@ -417,74 +451,67 @@ impl eframe::App for App {
             self.look();
         }
         ctx.request_repaint_after(LOOK);
-        egui::TopBottomPanel::top("menu").show(ctx, |ui| {
-            egui::menu::bar(ui, procerion_i18n::menu);
+        let status = if self.removed {
+            (
+                ui::warning(),
+                tr("Removed from the project. Close the window."),
+            )
+        } else if self.changed_at.is_some() {
+            (ui::accent(), tr("Giving Studio the change …"))
+        } else {
+            (ui::success(), tr("Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio."))
+        };
+        let declared = (!self.variables.built && !self.variables.variables.is_empty()).then(|| {
+            tr("· The variables are the declared ones: build the program for the full list.")
         });
-        egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if self.removed {
-                    ui.colored_label(theme::warning(), tr("Removed from the project. Close the window."));
-                } else if self.changed_at.is_some() {
-                    ui.weak(tr("Giving Studio the change …"));
-                } else {
-                    ui.weak(tr("Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio."));
-                }
-                if !self.variables.built && !self.variables.variables.is_empty() {
-                    ui.weak(tr("· The variables are the declared ones: build the program for the full list."));
-                }
-            });
-        });
-        egui::CentralPanel::default().show(ctx, |ui| {
-            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                ui.heading(format!("OCPP · {}", self.device()));
-                ui.weak(tr("The PLC is an OCPP 1.6 central system: EV chargers connect to it over the network, the program sees their state, power and sessions, and sets their current limit and starts and stops charging."));
+        let owner = self.device().to_owned();
+        let top = ui::tool::Top {
+            title: "OCPP",
+            owner: &owner,
+            about: tr("About this page"),
+            help: tr("The PLC is an OCPP 1.6 central system: EV chargers connect to it over the network, the program sees their state, power and sessions, and sets their current limit and starts and stops charging."),
+        };
+        ui::tool::window(
+            ctx,
+            ui::pictures::charger,
+            top,
+            procerion_i18n::menu,
+            (status.0, status.1, declared),
+            |ui| {
                 if let Some(error) = &self.error {
-                    ui.colored_label(theme::error(), error);
+                    ui::message(ui, ui::error(), error, None);
                 }
                 for problem in &self.result.problems {
-                    ui.colored_label(theme::error(), problem);
+                    ui::message(ui, ui::error(), problem, None);
                 }
-                for note in &self.result.notes {
-                    ui.colored_label(theme::warning(), note);
+                for text in &self.result.notes {
+                    ui::message(ui, ui::warning(), text, None);
                 }
                 ui.add_enabled_ui(!self.removed, |ui| {
-                    ui.add_space(6.0);
-                    ui.strong(tr("Central system"));
-                    self.central(ui);
-                    ui.add_space(8.0);
-                    ui.strong(tr("Who may charge"));
-                    self.tags(ui);
-                    ui.add_space(8.0);
-                    ui.strong(tr("Chargers"));
+                    ui::card(ui, tr("Central system"), |ui| self.central(ui));
+                    ui::card(ui, tr("Who may charge"), |ui| self.tags(ui));
                     self.chargers(ui);
-                    ui.add_space(16.0);
-                    ui.separator();
                     if ui.button(tr("Remove OCPP from this PLC …")).clicked() {
                         self.remove_asked = true;
                     }
                 });
-            });
-        });
+            },
+        );
         if self.remove_asked {
-            let mut open = true;
-            egui::Window::new(tr("Remove the OCPP central system"))
-                .collapsible(false)
-                .resizable(false)
-                .open(&mut open)
-                .show(ctx, |ui| {
-                    ui.label(tr("The setup and its chargers are deleted from the project; with the next upload the PLC stops being their central system."));
-                    ui.horizontal(|ui| {
-                        if ui.button(tr("Delete")).clicked() {
-                            self.write(serde_json::Value::Null);
-                            self.removed = true;
-                            self.remove_asked = false;
-                        }
-                        if ui.button(tr("Cancel")).clicked() {
-                            self.remove_asked = false;
-                        }
-                    });
+            let closed = ui::dialog(ctx, tr("Remove the OCPP central system"), 460., |ui| {
+                ui.label(tr("The setup and its chargers are deleted from the project; with the next upload the PLC stops being their central system."));
+                ui::dialog_buttons(ui, |ui| {
+                    if ui::danger(ui, true, tr("Delete")).clicked() {
+                        self.write(serde_json::Value::Null);
+                        self.removed = true;
+                        self.remove_asked = false;
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        self.remove_asked = false;
+                    }
                 });
-            if !open {
+            });
+            if closed {
                 self.remove_asked = false;
             }
         }
@@ -502,5 +529,59 @@ impl eframe::App for App {
         } else {
             self.changed_at = None;
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The window in the dark and light looks, wide and narrow:
+    /// `PROCERION_UI_PREVIEW=folder cargo test previews -- --ignored`.
+    #[test]
+    #[ignore = "writes previews to PROCERION_UI_PREVIEW"]
+    fn write_previews_of_the_window() {
+        use procerion_ui::preview;
+        let out = preview::folder().expect("PROCERION_UI_PREVIEW");
+        procerion_i18n::install(&[procerion_ocpp::CATALOG]);
+        procerion_i18n::set_code(&std::env::var("PROCERION_LANGUAGE").unwrap_or_default());
+        let folder =
+            std::env::temp_dir().join(format!("procerion-ocpp-look-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        for (look, palette) in [("dark", ui::Palette::DARK), ("light", ui::Palette::LIGHT)] {
+            for (size, filled) in [
+                ([1180., 780.], true),
+                ([760., 900.], true),
+                ([1000., 640.], false),
+            ] {
+                let mut app = App::open(folder.clone());
+                app.request.device = "PLC_1".into();
+                if filled {
+                    let new = setup::new_charge_point(&[]);
+                    app.setup.charge_points = vec![new];
+                    let second = setup::new_charge_point(&[&app.setup.charge_points[0]]);
+                    app.setup.charge_points.push(second);
+                }
+                app.written = serde_json::to_value(&app.setup).unwrap();
+                app.result = setup::build(&app.written, &app.variables);
+                app.changed_at = None;
+                let ctx = egui::Context::default();
+                ui::fix(&ctx, palette);
+                let svg = preview::render(&ctx, size.into(), |ctx| app.frame(ctx));
+                let name = format!(
+                    "ocpp-{look}-{}{}.svg",
+                    size[0],
+                    if filled { "" } else { "-empty" }
+                );
+                std::fs::write(out.join(name), svg).unwrap();
+            }
+            let mut app = App::open(folder.clone());
+            app.remove_asked = true;
+            let ctx = egui::Context::default();
+            ui::fix(&ctx, palette);
+            let svg = preview::render(&ctx, egui::vec2(1000., 640.), |ctx| app.frame(ctx));
+            std::fs::write(out.join(format!("ocpp-{look}-remove.svg")), svg).unwrap();
+        }
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 }

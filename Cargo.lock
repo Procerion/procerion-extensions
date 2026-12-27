@@ -227,7 +227,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.341#240325a311b7eb2865571c647ed05c204c2ca782"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.358#11a08ec5ab11a83358ddfc7ff8af3fe2ed0e0bdd"
 dependencies = [
  "base64",
  "procerion-i18n",
@@ -282,7 +282,7 @@ dependencies = [
 [[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.341#240325a311b7eb2865571c647ed05c204c2ca782"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.358#11a08ec5ab11a83358ddfc7ff8af3fe2ed0e0bdd"
 
 [[package]]
 name = "procerion-ocpp"
@@ -293,6 +293,23 @@ dependencies = [
  "serde",
  "serde_json",
  "tungstenite",
+]
+
+[[package]]
+name = "procerion-openecraft"
+version = "0.2.0"
+dependencies = [
+ "plc-runtime-client",
+ "procerion-i18n",
+ "serde_json",
+]
+
+[[package]]
+name = "procerion-power"
+version = "0.1.0"
+dependencies = [
+ "plc-runtime-client",
+ "procerion-i18n",
 ]
 
 [[package]]

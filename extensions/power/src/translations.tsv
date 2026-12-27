@@ -1,0 +1,76 @@
+Spenning 1 har ingen samplinger ennå: trykk Record, eller åpne et opptak.	Voltage 1 has no samples yet: press Record, or open a recording.	Spannung 1 hat noch keine Abtastwerte: Aufzeichnung starten oder eine Aufzeichnung öffnen.	La tension 1 n'a pas encore d'échantillons : lancez l'enregistrement ou ouvrez-en un.
+Spenning 1 har ingen tydelig periode: minst to hele perioder må være synlige.	Voltage 1 has no clear period: at least two whole periods must be in view.	Spannung 1 hat keine klare Periode: Mindestens zwei ganze Perioden müssen sichtbar sein.	La tension 1 n'a pas de période nette : au moins deux périodes entières doivent être visibles.
+For få samplinger: {} per periode ved {} Hz. Det trengs minst 4; ta opp etter en raskere task.	Too few samples: {} per period of {} Hz. At least 4 are needed; record after a faster task.	Zu wenige Abtastwerte: {} pro Periode bei {} Hz. Mindestens 4 sind nötig; nach einer schnelleren Task aufzeichnen.	Trop peu d'échantillons : {} par période à {} Hz. Il en faut au moins 4 ; enregistrez après une tâche plus rapide.
+Samplingene i visningen kan ikke skilles fra støy: vis flere perioder.	The samples in view cannot be told apart from noise: show more periods.	Die sichtbaren Abtastwerte sind nicht von Rauschen zu unterscheiden: mehr Perioden anzeigen.	Les échantillons visibles ne se distinguent pas du bruit : affichez plus de périodes.
+{} samplinger per periode: overharmoniske vises til orden {}.	{} samples per period: harmonics are seen up to order {}.	{} Abtastwerte pro Periode: Oberschwingungen bis zur Ordnung {} sichtbar.	{} échantillons par période : harmoniques visibles jusqu'au rang {}.
+Vinklene mellom spenningene er antatt å være 120°: sekvenskomponentene krever at de måles.	The angles between the voltages are assumed to be 120°: the sequence components need them measured.	Die Winkel zwischen den Spannungen werden mit 120° angenommen: Die symmetrischen Komponenten brauchen gemessene Winkel.	Les angles entre les tensions sont supposés de 120° : les composantes symétriques exigent des angles mesurés.
+Strømmer uten vinkel tegnes langs spenningen sin.	Currents without an angle are drawn along their voltage.	Ströme ohne Winkel werden entlang ihrer Spannung gezeichnet.	Les courants sans angle sont tracés le long de leur tension.
+Sekvenskomponentene trenger alle tre spenningene med vinkler.	The sequence components need all three voltages with their angles.	Die symmetrischen Komponenten brauchen alle drei Spannungen mit ihren Winkeln.	Les composantes symétriques exigent les trois tensions avec leurs angles.
+Spenning	Voltage	Spannung	Tension
+Strøm	Current	Strom	Courant
+Vinkel	Angle	Winkel	Angle
+Fase	Phase	Phase	Phase
+Sekvens	Sequence	System	Séquence
+Pluss (1)	Positive (1)	Mitsystem (1)	Directe (1)
+Minus (2)	Negative (2)	Gegensystem (2)	Inverse (2)
+Null (0)	Zero (0)	Nullsystem (0)	Homopolaire (0)
+Spenningsusymmetri U2/U1	Voltage unbalance U2/U1	Spannungsunsymmetrie U2/U1	Déséquilibre de tension U2/U1
+EN 50160: høyst 2 % i 95 % av en uke, som timinuttersverdier. Dette er øyeblikket i visningen.	EN 50160: at most 2 % for 95 % of a week, as means of ten minutes. This is the moment in view.	EN 50160: höchstens 2 % während 95 % einer Woche, als Zehnminutenwerte. Dies ist der sichtbare Moment.	EN 50160 : au plus 2 % pendant 95 % d'une semaine, en moyennes de dix minutes. Ceci est l'instant affiché.
+Nullsekvens U0/U1	Zero sequence U0/U1	Nullsystem U0/U1	Homopolaire U0/U1
+Strømusymmetri I2/I1	Current unbalance I2/I1	Stromunsymmetrie I2/I1	Déséquilibre de courant I2/I1
+Frekvens	Frequency	Frequenz	Fréquence
+Faserekkefølge	Phase order	Phasenfolge	Ordre des phases
+Omvendt	Reversed	Umgekehrt	Inversé
+Minussekvensen er større enn plussekvensen: to faser er byttet om, eller innstillingen for dreieretning er feil vei.	The negative sequence is larger than the positive: two phases are swapped, or the rotation setting is the other way.	Das Gegensystem ist größer als das Mitsystem: Zwei Phasen sind vertauscht, oder die Drehrichtung ist falsch eingestellt.	La composante inverse dépasse la directe : deux phases sont permutées ou le sens de rotation est mal réglé.
+Størrelse	Quantity	Größe	Grandeur
+Effektfaktor	Power factor	Leistungsfaktor	Facteur de puissance
+Høyeste THD U	Highest THD U	Höchster THD U	THD U le plus élevé
+EN 50160: høyst 8 %, som timinuttersverdier. Dette er øyeblikket i visningen.	EN 50160: at most 8 %, as means of ten minutes. This is the moment in view.	EN 50160: höchstens 8 %, als Zehnminutenwerte. Dies ist der sichtbare Moment.	EN 50160 : au plus 8 %, en moyennes de dix minutes. Ceci est l'instant affiché.
+Overharmoniske krever de samplede kurvene, med flere samplinger per periode.	Harmonics need the sampled waves, with more samples per period.	Oberschwingungen brauchen die abgetasteten Kurven mit mehr Abtastwerten pro Periode.	Les harmoniques exigent les ondes échantillonnées, avec plus d'échantillons par période.
+Ingen samplede kurver.	No sampled waves.	Keine abgetasteten Kurven.	Aucune onde échantillonnée.
+Fase til nøytral, i volt.	Phase to neutral, in volts.	Leiter gegen Neutralleiter, in Volt.	Phase-neutre, en volts.
+I ampere, positiv mot lasten.	In amperes, positive towards the load.	In Ampere, positiv zur Last hin.	En ampères, positif vers la charge.
+Grader etter spenning 1, omtrent -120. Bare for kanaler som holder effektivverdier.	Degrees after voltage 1, about -120. Only for channels that hold RMS values.	Grad nach Spannung 1, etwa -120. Nur für Kanäle mit Effektivwerten.	Degrés par rapport à la tension 1, environ -120. Seulement pour des canaux en valeurs efficaces.
+Grader etter spenning 1, omtrent 120. Bare for kanaler som holder effektivverdier.	Degrees after voltage 1, about 120. Only for channels that hold RMS values.	Grad nach Spannung 1, etwa 120. Nur für Kanäle mit Effektivwerten.	Degrés par rapport à la tension 1, environ 120. Seulement pour des canaux en valeurs efficaces.
+Hvor mye strømmen ligger etter spenningen sin, i grader. Bare for kanaler som holder effektivverdier.	How far the current lags its voltage, in degrees. Only for channels that hold RMS values.	Wie weit der Strom seiner Spannung nacheilt, in Grad. Nur für Kanäle mit Effektivwerten.	Retard du courant sur sa tension, en degrés. Seulement pour des canaux en valeurs efficaces.
+I Hz. Bare for kanaler som holder effektivverdier; ellers finnes den i spenning 1.	In Hz. Only for channels that hold RMS values; otherwise it is found in voltage 1.	In Hz. Nur für Kanäle mit Effektivwerten; sonst wird sie aus Spannung 1 ermittelt.	En Hz. Seulement pour des canaux en valeurs efficaces ; sinon elle est trouvée dans la tension 1.
+Spenning {}	Voltage {}	Spannung {}	Tension {}
+Strøm {}	Current {}	Strom {}	Courant {}
+Vinkel til spenning 2	Angle of voltage 2	Winkel der Spannung 2	Angle de la tension 2
+Vinkel til spenning 3	Angle of voltage 3	Winkel der Spannung 3	Angle de la tension 3
+Fasevinkel 1	Phase angle 1	Phasenwinkel 1	Déphasage 1
+Fasevinkel 2	Phase angle 2	Phasenwinkel 2	Déphasage 2
+Fasevinkel 3	Phase angle 3	Phasenwinkel 3	Déphasage 3
+Kanalene holder	Channels hold	Kanäle enthalten	Les canaux contiennent
+Samplede kurver, eller effektivverdier og vinkler fra en målemodul.	Sampled waves, or RMS values and angles from a measuring module.	Abgetastete Kurven, oder Effektivwerte und Winkel aus einem Messmodul.	Ondes échantillonnées, ou valeurs efficaces et angles d'un module de mesure.
+Kurvene	The waves	Die Kurven	Les ondes
+Effektivverdier og vinkler	RMS values and angles	Effektivwerte und Winkel	Valeurs efficaces et angles
+Vis	Show	Anzeigen	Afficher
+Toppverdi	Peak	Spitzenwert	Crête
+Vinkel 0°	Angle 0°	Winkel 0°	Angle 0°
+Det de andre vinklene måles fra.	What the other angles are measured from.	Worauf sich die anderen Winkel beziehen.	Référence des autres angles.
+Spenning 1	Voltage 1	Spannung 1	Tension 1
+Strøm 1	Current 1	Strom 1	Courant 1
+Dreieretning	Rotation	Drehrichtung	Rotation
+Rekkefølgen fasene når toppen i.	The order the phases pass their peak in.	Reihenfolge, in der die Phasen ihr Maximum erreichen.	Ordre dans lequel les phases passent par leur crête.
+Fasenavn	Phase names	Phasennamen	Noms des phases
+Nominell spenning [V]	Nominal voltage [V]	Nennspannung [V]	Tension nominale [V]
+Fase til nøytral. Ytterste ring er 1,2 ganger denne.	Phase to neutral. The outer ring is 1.2 times this.	Leiter gegen Neutralleiter. Der äußere Ring ist das 1,2-Fache.	Phase-neutre. L'anneau extérieur vaut 1,2 fois cette valeur.
+Perioder	Periods	Perioden	Périodes
+Hvor mange perioder verdiene regnes over, rundt markør A eller de nyeste.	How many periods the values are worked out over, around cursor A or the newest.	Über wie viele Perioden gerechnet wird, um Cursor A oder die neuesten.	Nombre de périodes pour le calcul, autour du curseur A ou les plus récentes.
+Fasordiagram	Phasor diagram	Zeigerdiagramm	Diagramme de Fresnel
+Plussekvens (1)	Positive sequence (1)	Mitsystem (1)	Séquence directe (1)
+Minussekvens (2)	Negative sequence (2)	Gegensystem (2)	Séquence inverse (2)
+Nullsekvens (0)	Zero sequence (0)	Nullsystem (0)	Séquence homopolaire (0)
+Fasestørrelser (grunnharmonisk)	Phase quantities (fundamental)	Phasengrößen (Grundschwingung)	Grandeurs de phase (fondamental)
+Sekvenskomponenter	Sequence components	Symmetrische Komponenten	Composantes symétriques
+Usymmetri og frekvens	Unbalance and frequency	Unsymmetrie und Frequenz	Déséquilibre et fréquence
+Effekt og forvrengning	Power and distortion	Leistung und Verzerrung	Puissance et distorsion
+Høyeste forvrengning	Highest distortion	Höchste Verzerrung	Distorsion la plus élevée
+Overharmoniske i spenningen	Voltage harmonics	Spannungsoberschwingungen	Harmoniques de tension
+Overharmoniske i strømmen	Current harmonics	Stromoberschwingungen	Harmoniques de courant
+Spenningskurver	Voltage waves	Spannungskurven	Ondes de tension
+Strømkurver	Current waves	Stromkurven	Ondes de courant
+Fasorer	Phasors	Zeiger	Phaseurs
+Effektkvalitet	Power quality	Netzqualität	Qualité de l'énergie
+Referansen for vinklene er 0 eller har ingen kanal.	The reference for the angles is 0 or has no channel.	Die Referenz der Winkel ist 0 oder hat keinen Kanal.	La référence des angles est nulle ou n'a pas de canal.

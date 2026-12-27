@@ -39,6 +39,8 @@ jobs:
           ./scripts/build-ocpp-extension.ps1
           ./scripts/build-homekit-extension.ps1
           ./scripts/build-homeassistant-extension.ps1
+          ./scripts/build-openecraft-extension.ps1
+          ./scripts/build-power-extension.ps1
 
       # The macOS and Linux jobs add their programs; the Linux job writes the zip files.
       - name: Keep the packages
@@ -70,6 +72,8 @@ jobs:
           ./scripts/build-ocpp-extension.ps1 -NoArm
           ./scripts/build-homekit-extension.ps1 -NoArm
           ./scripts/build-homeassistant-extension.ps1 -NoArm
+          ./scripts/build-openecraft-extension.ps1
+          ./scripts/build-power-extension.ps1
       # As a tar, so the programs keep their modes on the way to the Linux job.
       - name: Pack the packages
         run: tar -czf packages.tar.gz packages
@@ -107,6 +111,8 @@ jobs:
           ./scripts/build-ocpp-extension.ps1 -NoArm
           ./scripts/build-homekit-extension.ps1 -NoArm
           ./scripts/build-homeassistant-extension.ps1 -NoArm
+          ./scripts/build-openecraft-extension.ps1
+          ./scripts/build-power-extension.ps1
 
       - name: Put the release together
         run: |
@@ -127,7 +133,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Procerion extensions ${GITHUB_REF_NAME#v}" --notes "The PLC extensions OCPP, Apple Home and Home Assistant as packages for Procerion Logic Studio, each zip for Windows, Linux (x86-64), macOS (Apple Silicon) and the WAGO PFC200: unpack a zip into Studio's packages folder (Extensions → My packages folder), or choose them in the installer."
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Procerion extensions ${GITHUB_REF_NAME#v}" --notes "The PLC extensions OCPP, Apple Home and Home Assistant and the import from OpenECraft as packages for Procerion Logic Studio, each zip for Windows, Linux (x86-64) and macOS (Apple Silicon), the PLC extensions also for the WAGO PFC200: unpack a zip into Studio's packages folder (Extensions → My packages folder), or choose them in the installer."
 
       - name: Keep the trial build
         if: github.event_name != 'push'

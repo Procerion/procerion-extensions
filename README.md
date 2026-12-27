@@ -9,6 +9,8 @@ Procerion Logic Studio opens for a project.
 | OCPP | `org.procerion.ocpp` | An OCPP 1.6J central system on the PLC: EV chargers connect over WebSocket, the program sees their state and meter values and sets their current limit |
 | Apple Home | `org.procerion.homekit` | A HomeKit bridge (HAP over IP): switches, lights, sensors, thermostats and blinds of the PLC program in the Home app |
 | Home Assistant | `org.procerion.homeassistant` | MQTT discovery: the program's variables as Home Assistant entities, commands written back through the runtime |
+| OpenECraft | `org.procerion.openecraft` | Reads the PLC stations, I/O cards and channels of an OpenECraft project for Logic Studio's import of an electrical design (runs on the PC, needs OpenECraft there) |
+| Power analysis | `org.procerion.power` | An analysis for the scope of Logic Studio: phasors, symmetrical components, unbalance, power and harmonics of three voltages and currents (runs on the PC) |
 
 A service only reads and writes the variables its setup names, through the
 runtime's control port with a login of its own; the symbol configuration of the
@@ -50,6 +52,6 @@ runtime; see [LICENSING.md](LICENSING.md). Contributions are welcome under the
 Harmony CLA ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Apple, HomeKit and Home are trademarks of Apple Inc.; Home Assistant is a
-trademark of the Open Home Foundation; OCPP is a standard of the Open Charge
+trademark of the Open Home Foundation; OpenECraft is a project of its own; OCPP is a standard of the Open Charge
 Alliance. The extensions are not affiliated with or endorsed by them, and the
 HomeKit bridge is not MFi certified (the Home app says so when it is added).

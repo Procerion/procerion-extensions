@@ -1,5 +1,4 @@
 //! The window: the bridge, its setup code, and the accessories.
-use crate::theme;
 use eframe::egui;
 use plc_runtime_client::extension_setup::{
     self as exchange, Offer, ProgramVariables, SetupRequest, SetupResult,
@@ -7,6 +6,7 @@ use plc_runtime_client::extension_setup::{
 use procerion_homekit::setup::{self, Taken};
 use procerion_homekit::{Accessory, Config, Kind, Point, MAX_ACCESSORIES};
 use procerion_i18n::{format, tr};
+use procerion_ui::{self as ui, field, hint, note};
 use std::path::PathBuf;
 use std::time::{Duration, Instant, SystemTime};
 
@@ -178,7 +178,7 @@ impl App {
             .spacing([12.0, 6.0])
             .show(ui, |ui| {
                 ui.label(tr("Name in the Home app"));
-                ui.add(egui::TextEdit::singleline(&mut setup.name).desired_width(240.0));
+                ui.add(field(&mut setup.name).desired_width(240.0));
                 ui.end_row();
                 ui.label(tr("Setup code"));
                 ui.horizontal(|ui| {
@@ -223,7 +223,7 @@ impl App {
                 });
                 ui.end_row();
             });
-        ui.weak(tr("In the Home app: + → Add accessory → More options …, choose the bridge, and type the setup code. The app says the accessory is not certified; add it anyway. The iPhone or iPad must be on the same network as the PLC."));
+        note(ui, tr("In the Home app: + → Add accessory → More options …, choose the bridge, and type the setup code. The app says the accessory is not certified; add it anyway. The iPhone or iPad must be on the same network as the PLC."));
     }
 
     fn accessories(&mut self, ui: &mut egui::Ui) {
@@ -233,43 +233,58 @@ impl App {
         let setup = &mut self.setup;
         let mut remove = None;
         if !setup.accessories.is_empty() {
-            egui::ScrollArea::horizontal()
-                .id_salt("hk-scroll")
-                .show(ui, |ui| {
-                    egui::Grid::new("hk-accessories")
-                        .num_columns(5)
-                        .spacing([8.0, 4.0])
-                        .striped(true)
-                        .show(ui, |ui| {
-                            // The headers hold the columns' widths: a grid gives a text field the
-                            // width its column had.
-                            for (header, width) in [
-                                ("Name", 180.0),
-                                ("Kind", 150.0),
-                                ("Variable", 200.0),
-                                ("Id", 120.0),
-                                ("", 0.0),
-                            ] {
-                                ui.horizontal(|ui| {
-                                    ui.set_min_width(width);
-                                    ui.strong(tr(header));
-                                });
+            ui::wide_table::scroll(ui, "hk-scroll", f32::INFINITY, |ui| {
+                // The accessory on each row; a row under it for its other variables has none.
+                let mut rows = vec![None];
+                let mut names = ui::wide_table::Pinned::new(180.0);
+                egui::Grid::new("hk-accessories")
+                    .num_columns(5)
+                    .spacing([8.0, 4.0])
+                    .striped(true)
+                    .show(ui, |ui| {
+                        names.cell(ui);
+                        // The headers hold the columns' widths: a grid gives a text field the
+                        // width its column had.
+                        for (header, width) in [
+                            ("Kind", 150.0),
+                            ("Variable", 200.0),
+                            ("Id", 120.0),
+                            ("", 0.0),
+                        ] {
+                            ui.horizontal(|ui| {
+                                ui.set_min_width(width);
+                                ui::column(ui, tr(header));
+                            });
+                        }
+                        ui.end_row();
+                        for (i, accessory) in setup.accessories.iter_mut().enumerate() {
+                            rows.push(Some(i));
+                            if accessory_row(ui, i, accessory, variables, filter, &mut names) {
+                                remove = Some(i);
                             }
-                            ui.end_row();
-                            for (i, accessory) in setup.accessories.iter_mut().enumerate() {
-                                if accessory_row(
-                                    ui,
-                                    i,
-                                    accessory,
-                                    variables,
-                                    filter,
-                                    focus == Some(i),
-                                ) {
-                                    remove = Some(i);
-                                }
-                            }
-                        });
+                            rows.resize(names.rows(), None);
+                        }
+                    });
+                names.show(ui, |ui, row| match rows[row] {
+                    Some(i) => {
+                        let name = &mut setup.accessories[i].name;
+                        let name = ui.add(field(name).desired_width(168.0));
+                        if focus == Some(i) {
+                            // The accessory Studio asked for: in view, with the keyboard on
+                            // its name.
+                            name.scroll_to_me(Some(egui::Align::Center));
+                            name.request_focus();
+                        }
+                    }
+                    None if row == 0 => {
+                        ui::column(ui, tr("Name"));
+                    }
+                    None => {}
                 });
+            });
+        }
+        if setup.accessories.is_empty() {
+            note(ui, tr("Nothing is shown in Apple Home yet. Take variables from the program, or add an accessory by hand."));
         }
         if let Some(i) = remove {
             setup.accessories.remove(i);
@@ -299,7 +314,7 @@ impl App {
                         ui.close_menu();
                     }
                     ui.separator();
-                    ui.add(egui::TextEdit::singleline(filter).hint_text(tr("Search the variables")));
+                    ui.add(field(filter).hint_text(hint(tr("Search the variables"))));
                     let wanted = filter.to_ascii_lowercase();
                     egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
                         for accessory in suggestions
@@ -347,7 +362,7 @@ impl App {
                     setup.accessories.push(accessory);
                 }
             });
-            ui.weak(format("{} accessories", &[&setup.accessories.len().to_string()]));
+            note(ui, format("{} accessories", &[&setup.accessories.len().to_string()]));
         });
     }
 }
@@ -359,14 +374,9 @@ fn accessory_row(
     accessory: &mut Accessory,
     variables: &ProgramVariables,
     filter: &mut String,
-    focus: bool,
+    names: &mut ui::wide_table::Pinned,
 ) -> bool {
-    let name = ui.add(egui::TextEdit::singleline(&mut accessory.name).desired_width(180.0));
-    if focus {
-        // The accessory Studio asked for: in view, with the keyboard on its name.
-        name.scroll_to_me(Some(egui::Align::Center));
-        name.request_focus();
-    }
+    names.cell(ui);
     let mut kind = accessory.kind;
     egui::ComboBox::from_id_salt(("hk-kind", i))
         .selected_text(tr(setup::kind_text(kind)))
@@ -390,9 +400,9 @@ fn accessory_row(
             &move |t| setup::fits(k, t),
         );
     });
-    ui.add(egui::TextEdit::singleline(&mut accessory.id).desired_width(120.0))
+    ui.add(field(&mut accessory.id).desired_width(120.0))
         .on_hover_text(tr("The Home app knows the accessory by its id: letters, digits, '-' and '_'. Keep it, or the accessory comes again as a new one."));
-    let remove = ui.small_button("×").on_hover_text(tr("Remove")).clicked();
+    let remove = ui::cross(ui, tr("Remove")).clicked();
     ui.end_row();
     let parts: Vec<(&str, &str, &mut Option<Point>, &str)> = match accessory.kind {
         Kind::Light => vec![(
@@ -415,8 +425,8 @@ fn accessory_row(
         _ => Vec::new(),
     };
     for (salt, label, point, kind) in parts {
-        ui.label("");
-        ui.weak(format!("↳ {}", tr(label)));
+        names.cell(ui);
+        note(ui, format!("↳ {}", tr(label)));
         ui.horizontal(|ui| {
             let mut current = point.clone().unwrap_or(Point {
                 path: String::new(),
@@ -440,8 +450,8 @@ fn accessory_row(
         ui.end_row();
     }
     if accessory.kind == Kind::Thermostat {
-        ui.label("");
-        ui.weak(format!("↳ {}", tr("Setpoint range")));
+        names.cell(ui);
+        note(ui, format!("↳ {}", tr("Setpoint range")));
         ui.horizontal(|ui| {
             let (mut low, mut high) = accessory.range();
             ui.add(
@@ -461,7 +471,7 @@ fn accessory_row(
         ui.end_row();
     }
     if accessory.kind == Kind::Contact {
-        ui.label("");
+        names.cell(ui);
         ui.label("");
         ui.checkbox(&mut accessory.invert, tr("TRUE means closed"));
         ui.end_row();
@@ -478,7 +488,7 @@ fn picker(
     point: &mut Point,
     fits: &dyn Fn(&str) -> bool,
 ) {
-    ui.add(egui::TextEdit::singleline(&mut point.path).desired_width(160.0))
+    ui.add(field(&mut point.path).desired_width(160.0))
         .on_hover_text(format!("{} : {}", point.path, point.kind));
     ui.push_id(salt, |ui| {
         ui.menu_button("…", |ui| {
@@ -486,7 +496,7 @@ fn picker(
                 ui.label(tr("Studio has not given the program's variables yet."));
                 return;
             }
-            ui.add(egui::TextEdit::singleline(filter).hint_text(tr("Search the variables")));
+            ui.add(field(filter).hint_text(hint(tr("Search the variables"))));
             let wanted = filter.to_ascii_lowercase();
             egui::ScrollArea::vertical()
                 .max_height(300.0)
@@ -521,7 +531,12 @@ fn picker(
 
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        theme::follow(ctx);
+        self.frame(ctx);
+    }
+}
+
+impl App {
+    fn frame(&mut self, ctx: &egui::Context) {
         if std::mem::take(&mut self.raise) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
             ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
@@ -534,53 +549,55 @@ impl eframe::App for App {
             self.look();
         }
         ctx.request_repaint_after(LOOK);
-        egui::TopBottomPanel::top("menu").show(ctx, |ui| {
-            egui::menu::bar(ui, procerion_i18n::menu);
+        let status = if self.removed {
+            (
+                ui::warning(),
+                tr("Removed from the project. Close the window."),
+            )
+        } else if self.changed_at.is_some() {
+            (ui::accent(), tr("Giving Studio the change …"))
+        } else {
+            (ui::success(), tr("Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio."))
+        };
+        let declared = (!self.variables.built && !self.variables.variables.is_empty()).then(|| {
+            tr("· The variables are the declared ones: build the program for the full list.")
         });
-        egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if self.removed {
-                    ui.colored_label(theme::warning(), tr("Removed from the project. Close the window."));
-                } else if self.changed_at.is_some() {
-                    ui.weak(tr("Giving Studio the change …"));
-                } else {
-                    ui.weak(tr("Studio has the setup; it goes to the PLC with the next build and upload. Save the project in Studio."));
-                }
-                if !self.variables.built && !self.variables.variables.is_empty() {
-                    ui.weak(tr("· The variables are the declared ones: build the program for the full list."));
-                }
-            });
-        });
-        egui::CentralPanel::default().show(ctx, |ui| {
-            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                ui.heading(format!("Apple Home · {}", self.device()));
-                ui.weak(tr("The PLC is a HomeKit bridge on the local network: the Home app finds it by itself, shows each accessory with the program's values, and what the Home app sets is written into the program."));
+        let owner = self.device().to_owned();
+        let top = ui::tool::Top {
+            title: "Apple Home",
+            owner: &owner,
+            about: tr("About this page"),
+            help: tr("The PLC is a HomeKit bridge on the local network: the Home app finds it by itself, shows each accessory with the program's values, and what the Home app sets is written into the program."),
+        };
+        ui::tool::window(
+            ctx,
+            ui::pictures::house,
+            top,
+            procerion_i18n::menu,
+            (status.0, status.1, declared),
+            |ui| {
                 if let Some(error) = &self.error {
-                    ui.colored_label(theme::error(), error);
+                    ui::message(ui, ui::error(), error, None);
                 }
                 for problem in &self.result.problems {
-                    ui.colored_label(theme::error(), problem);
+                    ui::message(ui, ui::error(), problem, None);
                 }
-                for note in &self.result.notes {
-                    ui.colored_label(theme::warning(), note);
+                for text in &self.result.notes {
+                    ui::message(ui, ui::warning(), text, None);
                 }
-                if !self.offered.is_empty() {
-                    ui.horizontal_wrapped(|ui| {
-                        ui.label(self.offered.join(" "));
-                        if ui.small_button("×").on_hover_text(tr("Close")).clicked() {
-                            self.offered.clear();
-                        }
-                    });
+                if !self.offered.is_empty()
+                    && ui::message(
+                        ui,
+                        ui::success(),
+                        &self.offered.join(" "),
+                        Some(tr("Close")),
+                    )
+                {
+                    self.offered.clear();
                 }
                 ui.add_enabled_ui(!self.removed, |ui| {
-                    ui.add_space(6.0);
-                    ui.strong(tr("Bridge"));
-                    self.bridge(ui);
-                    ui.add_space(8.0);
-                    ui.strong(tr("Accessories"));
-                    self.accessories(ui);
-                    ui.add_space(16.0);
-                    ui.separator();
+                    ui::card(ui, tr("Bridge"), |ui| self.bridge(ui));
+                    ui::card(ui, tr("Accessories"), |ui| self.accessories(ui));
                     ui.horizontal_wrapped(|ui| {
                         if ui
                             .button(tr("Forget all pairings …"))
@@ -594,50 +611,40 @@ impl eframe::App for App {
                         }
                     });
                 });
-            });
-        });
+            },
+        );
         if self.forget_asked {
-            let mut open = true;
-            egui::Window::new(tr("Forget all pairings"))
-                .collapsible(false)
-                .resizable(false)
-                .open(&mut open)
-                .show(ctx, |ui| {
-                    ui.label(tr("With the next upload the PLC forgets every Home app it is paired with, and can be added again with the setup code. Remove the bridge in the Home app too."));
-                    ui.horizontal(|ui| {
-                        if ui.button(tr("Forget")).clicked() {
-                            self.setup.forget = self.setup.forget.saturating_add(1);
-                            self.forget_asked = false;
-                        }
-                        if ui.button(tr("Cancel")).clicked() {
-                            self.forget_asked = false;
-                        }
-                    });
+            let closed = ui::dialog(ctx, tr("Forget all pairings"), 460., |ui| {
+                ui.label(tr("With the next upload the PLC forgets every Home app it is paired with, and can be added again with the setup code. Remove the bridge in the Home app too."));
+                ui::dialog_buttons(ui, |ui| {
+                    if ui::danger(ui, true, tr("Forget")).clicked() {
+                        self.setup.forget = self.setup.forget.saturating_add(1);
+                        self.forget_asked = false;
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        self.forget_asked = false;
+                    }
                 });
-            if !open {
+            });
+            if closed {
                 self.forget_asked = false;
             }
         }
         if self.remove_asked {
-            let mut open = true;
-            egui::Window::new(tr("Stop showing the PLC in Apple Home"))
-                .collapsible(false)
-                .resizable(false)
-                .open(&mut open)
-                .show(ctx, |ui| {
-                    ui.label(tr("The setup and its accessories are deleted from the project. Remove the bridge in the Home app too."));
-                    ui.horizontal(|ui| {
-                        if ui.button(tr("Delete")).clicked() {
-                            self.write(serde_json::Value::Null);
-                            self.removed = true;
-                            self.remove_asked = false;
-                        }
-                        if ui.button(tr("Cancel")).clicked() {
-                            self.remove_asked = false;
-                        }
-                    });
+            let closed = ui::dialog(ctx, tr("Stop showing the PLC in Apple Home"), 460., |ui| {
+                ui.label(tr("The setup and its accessories are deleted from the project. Remove the bridge in the Home app too."));
+                ui::dialog_buttons(ui, |ui| {
+                    if ui::danger(ui, true, tr("Delete")).clicked() {
+                        self.write(serde_json::Value::Null);
+                        self.removed = true;
+                        self.remove_asked = false;
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        self.remove_asked = false;
+                    }
                 });
-            if !open {
+            });
+            if closed {
                 self.remove_asked = false;
             }
         }
@@ -712,6 +719,60 @@ mod tests {
         .unwrap();
         app.look();
         assert_eq!(app.setup.accessories.len(), 2);
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    /// The window in the dark and light looks, wide and narrow:
+    /// `PROCERION_UI_PREVIEW=folder cargo test previews -- --ignored`.
+    #[test]
+    #[ignore = "writes previews to PROCERION_UI_PREVIEW"]
+    fn write_previews_of_the_window() {
+        use procerion_ui::preview;
+        let out = preview::folder().expect("PROCERION_UI_PREVIEW");
+        procerion_i18n::install(&[procerion_homekit::CATALOG]);
+        procerion_i18n::set_code(&std::env::var("PROCERION_LANGUAGE").unwrap_or_default());
+        let folder =
+            std::env::temp_dir().join(format!("procerion-homekit-look-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        for (look, palette) in [("dark", ui::Palette::DARK), ("light", ui::Palette::LIGHT)] {
+            for (size, filled) in [
+                ([1180., 780.], true),
+                ([760., 900.], true),
+                ([1000., 640.], false),
+            ] {
+                let mut app = App::open(folder.clone());
+                app.request.device = "PLC_1".into();
+                if filled {
+                    for (path, kind, comment, shown) in [
+                        ("Temp", "REAL", "Living room [°C]", Kind::Temperature),
+                        ("Lamp", "BOOL", "Kitchen lamp", Kind::Light),
+                        ("Room", "REAL", "Bathroom [°C]", Kind::Thermostat),
+                    ] {
+                        let mut new = setup::suggest(path, kind, Some(comment), &[]).unwrap();
+                        setup::set_kind(&mut new, shown);
+                        app.setup.accessories.push(new);
+                    }
+                }
+                app.written = serde_json::to_value(&app.setup).unwrap();
+                app.result = setup::build(&app.written, &app.variables);
+                app.changed_at = None;
+                let ctx = egui::Context::default();
+                ui::fix(&ctx, palette);
+                let svg = preview::render(&ctx, size.into(), |ctx| app.frame(ctx));
+                let name = format!(
+                    "homekit-{look}-{}{}.svg",
+                    size[0],
+                    if filled { "" } else { "-empty" }
+                );
+                std::fs::write(out.join(name), svg).unwrap();
+            }
+            let mut app = App::open(folder.clone());
+            app.remove_asked = true;
+            let ctx = egui::Context::default();
+            ui::fix(&ctx, palette);
+            let svg = preview::render(&ctx, egui::vec2(1000., 640.), |ctx| app.frame(ctx));
+            std::fs::write(out.join(format!("homekit-{look}-remove.svg")), svg).unwrap();
+        }
         std::fs::remove_dir_all(&folder).unwrap();
     }
 }

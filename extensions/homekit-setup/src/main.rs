@@ -8,7 +8,6 @@
 //! setup; it is shown in the window and never written to a log.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod app;
-mod theme;
 use eframe::egui;
 use plc_runtime_client::extension_setup::{self as exchange, ProgramVariables, SetupRequest};
 use std::path::{Path, PathBuf};
@@ -86,7 +85,10 @@ fn main() -> eframe::Result<()> {
                 .with_min_inner_size([720.0, 480.0]),
             ..Default::default()
         },
-        Box::new(move |_| Ok(Box::new(app))),
+        Box::new(move |creation| {
+            procerion_ui::start(&creation.egui_ctx);
+            Ok(Box::new(app))
+        }),
     )
 }
 
