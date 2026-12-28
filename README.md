@@ -11,6 +11,8 @@ Procerion Logic Studio opens for a project.
 | Home Assistant | `org.procerion.homeassistant` | MQTT discovery: the program's variables as Home Assistant entities, commands written back through the runtime |
 | OpenECraft | `org.procerion.openecraft` | Reads the PLC stations, I/O cards and channels of an OpenECraft project for Logic Studio's import of an electrical design (runs on the PC, needs OpenECraft there) |
 | Power analysis | `org.procerion.power` | An analysis for the scope of Logic Studio: phasors, symmetrical components, unbalance, power and harmonics of three voltages and currents (runs on the PC) |
+| Control analysis | `org.procerion.control` | An analysis for the scope of Logic Studio: step responses, one tuning beside another, oscillation and how well a loop keeps its setpoint (runs on the PC) |
+| Ventilation analysis | `org.procerion.hvac` | An analysis for the scope of Logic Studio: moist air in the T-x or Mollier diagram, and heat recovery, SFP, air balance and filters of an air handling unit (runs on the PC) |
 
 A service only reads and writes the variables its setup names, through the
 runtime's control port with a login of its own; the symbol configuration of the

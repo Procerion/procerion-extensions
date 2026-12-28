@@ -1,6 +1,6 @@
 # The workspace of procerion-extensions; the other crates come from the core repository.
 [workspace]
-members = ["extensions/homeassistant", "extensions/homekit", "extensions/ocpp", "extensions/openecraft", "extensions/power"]
+members = ["extensions/homeassistant", "extensions/homekit", "extensions/ocpp", "extensions/openecraft", "extensions/power", "extensions/control", "extensions/hvac"]
 resolver = "2"
 
 [workspace.package]

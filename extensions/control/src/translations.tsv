@@ -1,0 +1,92 @@
+Prosessregulering	Process control	Prozessregelung	Régulation de procédé
+Settpunkt	Setpoint	Sollwert	Consigne
+Måling	Measurement	Messwert	Mesure
+Pådrag	Output	Stellgröße	Sortie
+P-del	P part	P-Anteil	Part P
+I-del	I part	I-Anteil	Part I
+D-del	D part	D-Anteil	Part D
+Forsterkning	Gain	Verstärkung	Gain
+Integraltid	Integral time	Nachstellzeit	Temps d'intégrale
+Derivattid	Derivative time	Vorhaltzeit	Temps de dérivée
+Det sløyfen skal holde. Svaret måles fra et sprang i settpunktet.	What the loop is to hold. A step in it is what the answer is measured from.	Was der Regelkreis halten soll. Ab einem Sprung darin wird die Antwort gemessen.	Ce que la boucle doit tenir. La réponse est mesurée à partir d'un échelon de la consigne.
+Det sløyfen regulerer, for eksempel en temperatur, et trykk eller en mengde.	What the loop controls, such as a temperature, a pressure or a flow.	Was geregelt wird, zum Beispiel eine Temperatur, ein Druck oder ein Durchfluss.	Ce que la boucle règle, par exemple une température, une pression ou un débit.
+Det regulatoren sender til ventilen, omformeren eller varmeren.	What the controller sends to the valve, the drive or the heater.	Was der Regler an Ventil, Umrichter oder Heizung gibt.	Ce que le régulateur envoie à la vanne, au variateur ou au chauffage.
+Regulatorens egne deler av pådraget, når den har dem som variabler.	The controller's own parts of the output, when it has them as variables.	Die eigenen Anteile des Reglers an der Stellgröße, wenn er sie als Variablen hat.	Les parts du régulateur dans la sortie, s'il les a comme variables.
+Tas den opp sammen med sløyfen, står det ved hvert sprang hvilken innstilling det ble gjort med.	Recorded with the loop, each step says which tuning it was made with.	Mit aufgezeichnet, steht bei jedem Sprung, mit welcher Einstellung er gemacht wurde.	Enregistré avec la boucle, chaque échelon indique le réglage utilisé.
+Ingen	None	Keine	Aucune
+Toleranse ±	Tolerance ±	Toleranz ±	Tolérance ±
+Innsvingt er når målingen holder seg så nær settpunktet. 0: 5 % av spranget, eller 2 % av settpunktet når det ikke er noe sprang.	Settled is when the measurement stays this close to the setpoint. 0: 5 % of the step, or 2 % of the setpoint when there is no step.	Eingeschwungen heißt, der Messwert bleibt so nah am Sollwert. 0: 5 % des Sprungs, ohne Sprung 2 % des Sollwerts.	La boucle est stabilisée quand la mesure reste aussi près de la consigne. 0 : 5 % de l'échelon, ou 2 % de la consigne sans échelon.
+Minste sprang	Least step	Kleinster Sprung	Plus petit échelon
+Mindre endringer av settpunktet er ikke sprang. 0: en femtidel av det sløyfen beveget seg over.	Smaller changes of the setpoint are not steps. 0: a fiftieth of what the loop moved over.	Kleinere Änderungen des Sollwerts sind keine Sprünge. 0: ein Fünfzigstel des durchlaufenen Bereichs.	Les changements plus petits de la consigne ne sont pas des échelons. 0 : un cinquantième de l'étendue parcourue.
+Enhet	Unit	Einheit	Unité
+Enheten til settpunktet og målingen.	The unit of the setpoint and the measurement.	Die Einheit von Sollwert und Messwert.	L'unité de la consigne et de la mesure.
+Pådrag, lavest	Output, lowest	Stellgröße, kleinste	Sortie, minimum
+Pådrag, høyest	Output, highest	Stellgröße, größte	Sortie, maximum
+Der pådraget er begrenset: tid ved en grense er tid sløyfen ikke kan gjøre mer.	Where the output is limited: time at a limit is time the loop cannot do more.	Wo die Stellgröße begrenzt ist: An der Grenze kann der Regelkreis nicht mehr tun.	Où la sortie est limitée : à une limite, la boucle ne peut pas faire plus.
+Sprangrespons	Step response	Sprungantwort	Réponse à l'échelon
+Pådraget og delene	Output and its parts	Stellgröße und ihre Anteile	Sortie et ses parts
+Reguleringsavvik	Control error	Regelabweichung	Écart de réglage
+Nøkkeltall	Key figures	Kennzahlen	Chiffres clés
+Resultat av spranget	Step results	Ergebnis des Sprungs	Résultats de l'échelon
+Før og nå	Before and now	Vorher und jetzt	Avant et maintenant
+Svarene oppå hverandre	Answers on top of each other	Antworten übereinander	Réponses superposées
+Sprang i visningen	Steps in view	Sichtbare Sprünge	Échelons visibles
+Hvor godt sløyfen holder settpunktet	How the loop keeps its setpoint	Wie gut der Sollwert gehalten wird	Tenue de la consigne
+Måling mot pådrag	Measurement against output	Messwert über Stellgröße	Mesure selon la sortie
+PID-analyse	PID analysis	PID-Analyse	Analyse PID
+Hvordan sløyfen svarer på et sprang i settpunktet: dødtid, stigetid, oversving og innsvingning, med én innstilling ved siden av en annen	How the loop answers a step of its setpoint: dead time, rise, overshoot and settling, with one tuning beside another	Wie der Regelkreis auf einen Sollwertsprung antwortet: Totzeit, Anstieg, Überschwingen und Einschwingen, eine Einstellung neben der anderen	Comment la boucle répond à un échelon de consigne : temps mort, montée, dépassement et stabilisation, un réglage à côté d'un autre
+Sløyfekvalitet	Loop quality	Regelgüte	Qualité de la boucle
+Hvor godt sløyfen holder settpunktet over tid, om den pendler, og hvor mye den sliter på ventilen	How well the loop keeps its setpoint over time, whether it hunts, and how much it works the valve	Wie gut der Sollwert über die Zeit gehalten wird, ob der Kreis pendelt und wie stark er das Ventil beansprucht	Tenue de la consigne dans le temps, pompage éventuel et sollicitation de la vanne
+Settpunktet har ingen samplinger ennå: trykk Record, eller åpne et opptak.	The setpoint has no samples yet: press Record, or open a recording.	Der Sollwert hat noch keine Abtastwerte: Aufzeichnung starten oder eine öffnen.	La consigne n'a pas encore d'échantillons : lancez l'enregistrement ou ouvrez-en un.
+Målingen har ingen samplinger ennå: trykk Record, eller åpne et opptak.	The measurement has no samples yet: press Record, or open a recording.	Der Messwert hat noch keine Abtastwerte: Aufzeichnung starten oder eine öffnen.	La mesure n'a pas encore d'échantillons : lancez l'enregistrement ou ouvrez-en un.
+For få samplinger i visningen.	Too few samples in view.	Zu wenige sichtbare Abtastwerte.	Trop peu d'échantillons visibles.
+Ikke sett	Not seen	Nicht erkannt	Non détectée
+Dør ut, periode {}	Dies out, period {}	Klingt ab, Periode {}	S'amortit, période {}
+Fortsetter: ±{} hvert {}	Goes on: ±{} every {}	Dauerhaft: ±{} alle {}	Persiste : ±{} toutes les {}
+Dødtid	Dead time	Totzeit	Temps mort
+90 %	90 %	90 %	90 %
+Topp	Peak	Spitze	Pic
+Innsvingt	Settled	Eingeschwungen	Stabilisée
+Velg regulatorens pådrag under «Kanaler og innstillinger» for å se det her.	Choose the controller's output under «Channels and settings» to see it here.	Die Stellgröße des Reglers unter «Kanäle und Einstellungen» wählen, um sie hier zu sehen.	Choisissez la sortie du régulateur sous « Voies et paramètres » pour la voir ici.
+Settpunkt − måling	Setpoint − measurement	Sollwert − Messwert	Consigne − mesure
+Tid i visningen	Time in view	Sichtbare Zeit	Durée visible
+Innenfor ±{}	Within ±{}	Innerhalb ±{}	Dans ±{}
+Snittavvik	Mean error	Mittlere Abweichung	Écart moyen
+RMS-avvik	RMS error	Effektivwert der Abweichung	Écart efficace
+Største avvik	Largest error	Größte Abweichung	Plus grand écart
+Pendling	Oscillation	Schwingung	Oscillation
+Pådrag, bevegelse per time	Output, movement per hour	Stellgröße, Weg je Stunde	Sortie, mouvement par heure
+Pådrag, vendinger per time	Output, turns per hour	Stellgröße, Umkehrungen je Stunde	Sortie, inversions par heure
+Pådrag ved en grense	Output at a limit	Stellgröße an einer Grenze	Sortie à une limite
+I visningen	In view	Sichtbar	Visible
+Ikke noe sprang i settpunktet i visningen: sprangpanelene venter på et, eller vis en lengre tid.	No step of the setpoint in view: the step panels wait for one, or show a longer time.	Kein Sollwertsprung sichtbar: Die Sprungbereiche warten auf einen, oder zeigen Sie eine längere Zeit.	Aucun échelon de consigne visible : les panneaux en attendent un, ou affichez une durée plus longue.
+Settpunktet bruker {} på å komme fram, så svaret er på en rampe og ikke et rent sprang.	The setpoint takes {} to get there, so the answer is to a ramp and not a clean step.	Der Sollwert braucht {} bis zum Ziel: Die Antwort gilt einer Rampe, keinem reinen Sprung.	La consigne met {} pour arriver : la réponse est celle d'une rampe, pas d'un échelon net.
+Sprang {} av {} i visningen. Markør A velger et annet.	Step {} of {} in view. Cursor A chooses another.	Sprung {} von {} sichtbar. Cursor A wählt einen anderen.	Échelon {} sur {} visibles. Le curseur A en choisit un autre.
+Endre settpunktet i ett hopp mens skopet tar opp, og vent til sløyfen er i ro igjen.	Change the setpoint in one jump while the scope records, and wait until the loop is at rest again.	Den Sollwert während der Aufzeichnung in einem Sprung ändern und warten, bis der Kreis wieder ruhig ist.	Changez la consigne d'un seul coup pendant l'enregistrement, et attendez que la boucle soit de nouveau au repos.
+Behold som før	Keep as before	Als vorher behalten	Garder comme avant
+Sammenligner de neste sprangene med dette, også i neste opptak: trykk før du endrer innstillingene	Compares the steps to come with this one, also in the next recording: press it before changing the tuning	Vergleicht die nächsten Sprünge mit diesem, auch in der nächsten Aufzeichnung: vor dem Ändern der Einstellung drücken	Compare les échelons suivants à celui-ci, aussi dans le prochain enregistrement : à presser avant de changer le réglage
+Glem det som er beholdt	Forget the one kept	Den behaltenen vergessen	Oublier celui qui est gardé
+Fra {} til {}	From {} to {}	Von {} bis {}	De {} à {}
+Stigetid, 10–90 %	Rise, 10–90 %	Anstieg, 10–90 %	Montée, 10–90 %
+Hvor lang tid målingen brukte fra 10 til 90 % av veien.	How long the measurement took from 10 to 90 % of the way.	Wie lange der Messwert von 10 bis 90 % des Weges brauchte.	Temps mis par la mesure de 10 à 90 % du chemin.
+Oversving	Overshoot	Überschwingen	Dépassement
+Hvor langt forbi settpunktet den gikk, i prosent av spranget.	How far past the setpoint it went, in per cent of the step.	Wie weit er über den Sollwert hinausging, in Prozent des Sprungs.	De combien la consigne a été dépassée, en pour cent de l'échelon.
+Innsvingning	Settling	Einschwingen	Stabilisation
+Til den holdt seg innenfor toleransen. En strek: den har ikke gjort det, eller så vidt.	Until it stayed within the tolerance. A dash: it has not, or only just.	Bis er in der Toleranz blieb. Ein Strich: noch nicht oder gerade erst.	Jusqu'à ce qu'elle reste dans la tolérance. Un tiret : pas encore, ou tout juste.
+Om avviket svinger rundt settpunktet i jevn takt.	Whether the error swings around the setpoint at a steady pace.	Ob die Abweichung gleichmäßig um den Sollwert schwingt.	Si l'écart oscille régulièrement autour de la consigne.
+Sprang	Step	Sprung	Échelon
+Innsvingning, ±{}	Settling, ±{}	Einschwingen, ±{}	Stabilisation, ±{}
+Avvik til slutt	Error at the end	Abweichung am Ende	Écart final
+IAE over {}	IAE over {}	IAE über {}	IAE sur {}
+Størrelse	Figure	Größe	Grandeur
+Verdi	Value	Wert	Valeur
+To sprang trengs: endre innstillingene og gjør et nytt sprang, eller behold dette som før.	Two steps are needed: change the tuning and step again, or keep this one as before.	Zwei Sprünge sind nötig: Einstellung ändern und erneut springen, oder diesen als vorher behalten.	Il faut deux échelons : changez le réglage et recommencez, ou gardez celui-ci comme avant.
+IAE per enhet over {}	IAE per unit over {}	IAE je Einheit über {}	IAE par unité sur {}
+Før	Before	Vorher	Avant
+Nå	Now	Jetzt	Maintenant
+Endring	Change	Änderung	Changement
+Sekunder etter spranget	Seconds after the step	Sekunden nach dem Sprung	Secondes après l'échelon
+Tid	At	Zeit	Heure
+Fra	From	Von	De
+Til	To	Nach	À
+Stigetid	Rise	Anstieg	Montée

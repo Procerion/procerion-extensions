@@ -1,0 +1,117 @@
+Verdier ingen luft kan ha, er utelatt: {}.	Values no air can have are left out: {}.	Werte, die keine Luft haben kann, sind weggelassen: {}.	Les valeurs impossibles pour de l'air sont écartées : {}.
+≈: fuktigheten er ikke målt der, men følger av punktet før.	≈: humidity not measured there, but followed from the point before.	≈: Die Feuchte ist dort nicht gemessen, sondern folgt aus dem Punkt davor.	≈ : l'humidité n'y est pas mesurée, elle découle du point précédent.
+Uteluft	Outdoor air	Außenluft	Air extérieur
+Etter gjenvinner	After heat recovery	Nach Wärmerückgewinnung	Après récupération
+Tilluft	Supply air	Zuluft	Air soufflé
+Avtrekk	Extract air	Abluft	Air repris
+Avkast	Exhaust air	Fortluft	Air rejeté
+Varmet og fuktet	Heated and humidified	Erwärmt und befeuchtet	Chauffé et humidifié
+Varmet og tørket	Heated and dried	Erwärmt und entfeuchtet	Chauffé et séché
+Varmet	Heated	Erwärmt	Chauffé
+Kjølt og fuktet	Cooled and humidified	Gekühlt und befeuchtet	Refroidi et humidifié
+Kjølt og tørket	Cooled and dried	Gekühlt und entfeuchtet	Refroidi et séché
+Kjølt	Cooled	Gekühlt	Refroidi
+Fuktet	Humidified	Befeuchtet	Humidifié
+Tørket	Dried	Entfeuchtet	Séché
+Uendret	Unchanged	Unverändert	Inchangé
+I °C.	In °C.	In °C.	En °C.
+I %. Uten den regnes det med at vann verken er tilført eller tatt ut siden punktet før.	In %. Without it no water is taken to be added or removed since the point before.	In %. Ohne sie gilt: Seit dem Punkt davor wurde kein Wasser zu- oder abgeführt.	En %. Sans elle, on suppose qu'aucune eau n'est ajoutée ou retirée depuis le point précédent.
+I enheten som er valgt under innstillingene.	In the unit chosen under the settings.	In der unter den Einstellungen gewählten Einheit.	Dans l'unité choisie dans les paramètres.
+VVS og byggautomasjon	HVAC and building automation	HLK und Gebäudeautomation	CVC et gestion technique du bâtiment
+Utetemperatur	Outdoor temperature	Außentemperatur	Température extérieure
+Temperatur etter gjenvinner	Temperature after heat recovery	Temperatur nach Wärmerückgewinnung	Température après récupération
+I °C, i tilluften før batteriene: virkningsgraden til gjenvinneren leses av den.	In °C, in the supply air before the coils: the efficiency of the heat recovery is read from it.	In °C, in der Zuluft vor den Registern: Daraus folgt der Wirkungsgrad der Wärmerückgewinnung.	En °C, dans l'air soufflé avant les batteries : le rendement de la récupération en est tiré.
+Tilluftstemperatur	Supply temperature	Zulufttemperatur	Température de soufflage
+Avtrekkstemperatur	Extract temperature	Ablufttemperatur	Température de reprise
+I °C, fra rommene og før gjenvinneren.	In °C, from the rooms and before the heat recovery.	In °C, aus den Räumen und vor der Wärmerückgewinnung.	En °C, venant des locaux et avant la récupération.
+Avkasttemperatur	Exhaust temperature	Fortlufttemperatur	Température de rejet
+I °C, etter gjenvinneren på vei ut.	In °C, after the heat recovery on its way out.	In °C, nach der Wärmerückgewinnung auf dem Weg nach außen.	En °C, après la récupération, vers l'extérieur.
+Utefuktighet	Outdoor humidity	Außenluftfeuchte	Humidité extérieure
+I %. Diagrammet for fuktig luft trenger den.	In %. The moist air diagram needs it.	In %. Das Diagramm für feuchte Luft braucht sie.	En %. Le diagramme de l'air humide en a besoin.
+Fuktighet etter gjenvinner	Humidity after heat recovery	Feuchte nach Wärmerückgewinnung	Humidité après récupération
+I %. Trengs bare når gjenvinneren også flytter vann, slik en roterende gjør.	In %. Only needed when the heat recovery moves water too, such as a rotary one.	In %. Nur nötig, wenn die Wärmerückgewinnung auch Wasser überträgt, etwa ein Rotor.	En %. Utile seulement si la récupération transfère aussi de l'eau, comme une roue.
+Tilluftsfuktighet	Supply humidity	Zuluftfeuchte	Humidité de soufflage
+Avtrekksfuktighet	Extract humidity	Abluftfeuchte	Humidité de reprise
+Tilluftsmengde	Supply airflow	Zuluftvolumenstrom	Débit de soufflage
+Avtrekksmengde	Extract airflow	Abluftvolumenstrom	Débit de reprise
+Effekt tilluftsvifte	Supply fan power	Leistung Zuluftventilator	Puissance ventilateur de soufflage
+Effekt avtrekksvifte	Extract fan power	Leistung Abluftventilator	Puissance ventilateur de reprise
+Uteluftfilter	Outdoor air filter	Außenluftfilter	Filtre d'air extérieur
+Avtrekksfilter	Extract air filter	Abluftfilter	Filtre d'air repris
+Trykkfallet i Pa.	The pressure drop in Pa.	Der Druckverlust in Pa.	La perte de charge en Pa.
+Diagram	Diagram	Diagramm	Diagramme
+Samme luft begge veier: temperaturen langs bunnen, eller oppover som i Mollier-diagrammet.	The same air both ways: temperature along the bottom, or upright as in the Mollier diagram.	Dieselbe Luft auf beide Arten: Temperatur unten entlang oder senkrecht wie im Mollier-Diagramm.	Le même air dans les deux cas : température en bas, ou verticale comme dans le diagramme de Mollier.
+Temperatur langs bunnen	Temperature along the bottom	Temperatur unten entlang	Température en bas
+Mollier, temperatur oppover	Mollier, temperature upright	Mollier, Temperatur senkrecht	Mollier, température verticale
+Lufttrykk [hPa]	Air pressure [hPa]	Luftdruck [hPa]	Pression de l'air [hPa]
+Ved anlegget, ikke omregnet til havnivå: omtrent 12 hPa mindre for hver 100 m opp.	At the plant, not reduced to sea level: some 12 hPa less for each 100 m up.	An der Anlage, nicht auf Meereshöhe umgerechnet: rund 12 hPa weniger je 100 m Höhe.	Sur place, non ramenée au niveau de la mer : environ 12 hPa de moins par 100 m d'altitude.
+Snitt over [s]	Mean over [s]	Mittel über [s]	Moyenne sur [s]
+Øyeblikket som vises, er snittet av samplingene så lenge før det, så støy ikke flytter punktene.	The moment shown is the mean of the samples this long before it, so noise does not move the points.	Der gezeigte Augenblick ist das Mittel der Samples so lange davor, damit Rauschen die Punkte nicht bewegt.	L'instant montré est la moyenne des échantillons sur cette durée avant lui, pour que le bruit ne déplace pas les points.
+Enhet for luftmengden	Unit of the airflow	Einheit des Volumenstroms	Unité du débit d'air
+Luftmengden gjelder	The airflow is for	Der Volumenstrom gilt für	Le débit d'air vaut pour
+Om giveren viser volumet ved luftens egen temperatur, eller for standard luft med 1,2 kg/m³.	Whether the transmitter shows the volume at the air's own temperature, or for standard air of 1.2 kg/m³.	Ob der Messumformer das Volumen bei der Temperatur der Luft zeigt oder für Normluft mit 1,2 kg/m³.	Si le transmetteur donne le volume à la température de l'air, ou pour l'air standard de 1,2 kg/m³.
+Luften som den er	Air as it is	Luft im Betriebszustand	L'air tel quel
+Standard luft, 1,2 kg/m³	Standard air, 1.2 kg/m³	Normluft, 1,2 kg/m³	Air standard, 1,2 kg/m³
+Enhet for vifteeffekten	Unit of the fan power	Einheit der Ventilatorleistung	Unité de la puissance des ventilateurs
+Filtergrense [Pa]	Filter limit [Pa]	Filtergrenze [Pa]	Limite des filtres [Pa]
+Trykkfallet filtrene skal byttes ved. 0: ingen.	The pressure drop to change the filters at. 0: none.	Der Druckverlust, bei dem die Filter zu wechseln sind. 0: keiner.	La perte de charge à laquelle changer les filtres. 0 : aucune.
+Fuktig luft	Moist air	Feuchte Luft	Air humide
+Luftens egenskaper	Properties of the air	Eigenschaften der Luft	Propriétés de l'air
+Hva som skjer med luften	What happens to the air	Was mit der Luft geschieht	Ce qui arrive à l'air
+Nøkkeltall	Key figures	Kennzahlen	Chiffres clés
+Varme og luft	Heat and air	Wärme und Luft	Chaleur et air
+Temperaturer	Temperatures	Temperaturen	Températures
+Relativ fuktighet	Relative humidity	Relative Feuchte	Humidité relative
+Duggpunkt	Dew point	Taupunkt	Point de rosée
+Varmegjenvinning	Heat recovery	Wärmerückgewinnung	Récupération de chaleur
+Varme til tilluften	Heat to the supply air	Wärme an die Zuluft	Chaleur vers l'air soufflé
+Luftmengde	Airflow	Volumenstrom	Débit d'air
+Vifter	Fans	Ventilatoren	Ventilateurs
+Filtre	Filters	Filter	Filtres
+Filtre mot luftmengde	Filters against airflow	Filter über Volumenstrom	Filtres selon le débit
+Luften gjennom aggregatet i diagrammet for fuktig luft, med vanninnhold, duggpunkt, entalpi og våtkuletemperatur	The air through the unit in the moist air diagram, with water content, dew point, enthalpy and wet bulb	Die Luft durch das Gerät im Diagramm für feuchte Luft, mit Wassergehalt, Taupunkt, Enthalpie und Feuchtkugeltemperatur	L'air à travers la centrale dans le diagramme de l'air humide, avec teneur en eau, point de rosée, enthalpie et bulbe humide
+Ventilasjonsaggregat	Air handling unit	Lüftungsgerät	Centrale de traitement d'air
+Varmegjenvinning, varme etter den, luftmengde, vifter og filtre	Heat recovery, heat after it, airflow, fans and filters	Wärmerückgewinnung, Wärme danach, Volumenstrom, Ventilatoren und Filter	Récupération, chaleur après elle, débit, ventilateurs et filtres
+Ute- og avtrekkstemperaturen har ingen samplinger ennå, eller er ikke lufttemperaturer: trykk Ta opp, eller se på kanalene.	The outdoor and the extract temperature have no samples yet, or are no temperatures of air: press Record, or look at the channels.	Außen- und Ablufttemperatur haben noch keine Samples oder sind keine Lufttemperaturen: Aufzeichnen drücken oder die Kanäle prüfen.	Les températures extérieure et de reprise n'ont pas encore d'échantillons, ou ne sont pas des températures d'air : appuyez sur Enregistrer, ou vérifiez les voies.
+Punkt	Point	Punkt	Point
+RF [%]	RH [%]	r. F. [%]	HR [%]
+Duggpunkt [°C]	Dew point [°C]	Taupunkt [°C]	Point de rosée [°C]
+Våtkule [°C]	Wet bulb [°C]	Feuchtkugel [°C]	Bulbe humide [°C]
+Fra → til	From → to	Von → nach	De → à
+Luften blir	The air is	Die Luft wird	L'air est
+Varme [kW]	Heat [kW]	Wärme [kW]	Chaleur [kW]
+Vann [kg/h]	Water [kg/h]	Wasser [kg/h]	Eau [kg/h]
+Diagrammet for fuktig luft trenger også fuktigheten i uteluften eller avtrekket.	The moist air diagram needs the humidity of the outdoor or the extract air as well.	Das Diagramm für feuchte Luft braucht auch die Feuchte der Außen- oder Abluft.	Le diagramme de l'air humide a aussi besoin de l'humidité de l'air extérieur ou repris.
+Virkningsgrad for gjenvinneren	Efficiency of the heat recovery	Wirkungsgrad der Wärmerückgewinnung	Rendement de la récupération
+Hvor mye av forskjellen mellom avtrekk og uteluft tilluften fikk tilbake. Strek: en temperatur mangler, eller det er mindre enn 5 K mellom dem.	How much of the difference between extract and outdoor air the supply air got back. A dash: a temperature is missing, or they are less than 5 K apart.	Welchen Teil des Unterschieds zwischen Ab- und Außenluft die Zuluft zurückbekam. Strich: Eine Temperatur fehlt, oder sie liegen weniger als 5 K auseinander.	La part de l'écart entre l'air repris et l'air extérieur rendue à l'air soufflé. Un tiret : une température manque, ou l'écart est inférieur à 5 K.
+Gjenvunnet varme	Heat recovered	Rückgewonnene Wärme	Chaleur récupérée
+Det gjenvinneren ga tilluften. Den trenger tilluftsmengden.	What the heat recovery gave the supply air. It needs the supply airflow.	Was die Wärmerückgewinnung der Zuluft gab. Dazu ist der Zuluftvolumenstrom nötig.	Ce que la récupération a donné à l'air soufflé. Le débit de soufflage est nécessaire.
+Kjøling etter den	Cooling after it	Kühlung danach	Refroidissement après elle
+Varme etter den	Heating after it	Erwärmung danach	Chauffage après elle
+Fra gjenvinneren til tilluften: batterier, og viften når den står mellom dem.	From the heat recovery to the supply air: coils, and the fan when it stands between them.	Von der Wärmerückgewinnung zur Zuluft: Register und der Ventilator, wenn er dazwischen steht.	De la récupération à l'air soufflé : batteries, et le ventilateur s'il est entre les deux.
+SFP, begge vifter	SFP, both fans	SFP, beide Ventilatoren	SFP, deux ventilateurs
+Effekten til begge viftene over den største luftmengden.	The power of both fans over the larger airflow.	Die Leistung beider Ventilatoren je größerem Volumenstrom.	La puissance des deux ventilateurs sur le plus grand débit.
+Tilluft over avtrekk	Supply over extract	Zuluft über Abluft	Soufflage au-delà de la reprise
+Hvor mye mer som tilføres enn det som trekkes av.	How much more is supplied than extracted.	Wie viel mehr zu- als abgeführt wird.	Combien de plus est soufflé que repris.
+Høyeste filter	Highest filter	Höchster Filter	Filtre le plus chargé
+Det største trykkfallet av de to filtrene. Det synker med luftmengden, så sammenlign ved samme luftmengde.	The larger pressure drop of the two filters. It falls with the airflow, so compare at the same airflow.	Der größere Druckverlust der beiden Filter. Er sinkt mit dem Volumenstrom, also bei gleichem Volumenstrom vergleichen.	La plus grande perte de charge des deux filtres. Elle baisse avec le débit : comparez au même débit.
+Fare for frost	Frost risk	Frostgefahr	Risque de gel
+Avkastet er under 0 °C og under duggpunktet til avtrekket, så vann fryser der.	The exhaust air is below 0 °C and below the dew point of the extract air, so water freezes there.	Die Fortluft liegt unter 0 °C und unter dem Taupunkt der Abluft, dort gefriert also Wasser.	L'air rejeté est sous 0 °C et sous le point de rosée de l'air repris : l'eau y gèle.
+Virkningsgrad etter tilluften	Efficiency after the supply air	Wirkungsgrad nach der Zuluft	Rendement selon l'air soufflé
+Virkningsgrad etter avkastet	Efficiency after the exhaust air	Wirkungsgrad nach der Fortluft	Rendement selon l'air rejeté
+Virkningsgrad for vann	Efficiency for water	Wirkungsgrad für Wasser	Rendement pour l'eau
+Gitt til tilluften	Given to the supply air	An die Zuluft gegeben	Donnée à l'air soufflé
+Tatt fra avtrekket	Taken from the extract air	Der Abluft entnommen	Prise à l'air repris
+Varme (−: kjøling) etter den	Heating (−: cooling) after it	Erwärmung (−: Kühlung) danach	Chauffage (− : refroidissement) après elle
+Størrelse	Quantity	Größe	Grandeur
+Verdi	Value	Wert	Valeur
+Velg kanalene for relativ fuktighet.	Choose the channels for relative humidity.	Wählen Sie die Kanäle für die relative Feuchte.	Choisissez les voies pour l'humidité relative.
+Etter tilluften	After the supply air	Nach der Zuluft	Selon l'air soufflé
+Etter avkastet	After the exhaust air	Nach der Fortluft	Selon l'air rejeté
+For vann	For water	Für Wasser	Pour l'eau
+Velg temperaturen etter gjenvinneren, eller avkasttemperaturen. Det må være 5 K mellom ute og inne.	Choose the temperature after the heat recovery, or the exhaust temperature. It must be 5 K colder or warmer outside than inside.	Wählen Sie die Temperatur nach der Wärmerückgewinnung oder die Fortlufttemperatur. Außen und innen müssen 5 K auseinanderliegen.	Choisissez la température après la récupération, ou celle de l'air rejeté. Il faut 5 K entre l'extérieur et l'intérieur.
+Velg kanalene for luftmengde.	Choose the channels for airflow.	Wählen Sie die Kanäle für den Volumenstrom.	Choisissez les voies pour le débit d'air.
+Velg kanalene for effekten til viftene.	Choose the channels for the power of the fans.	Wählen Sie die Kanäle für die Ventilatorleistung.	Choisissez les voies pour la puissance des ventilateurs.
+Velg kanalene for trykkfallet over filtrene.	Choose the channels for the pressure drop of the filters.	Wählen Sie die Kanäle für den Druckverlust der Filter.	Choisissez les voies pour la perte de charge des filtres.
+Bytt	Change	Wechseln	Changer
+Velg kanalene for luftmengde og for trykkfallet over filtrene.	Choose the channels for airflow and for the pressure drop of the filters.	Wählen Sie die Kanäle für Volumenstrom und Druckverlust der Filter.	Choisissez les voies pour le débit et la perte de charge des filtres.

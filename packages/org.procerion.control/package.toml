@@ -1,0 +1,38 @@
+# Control loop analysis for the scope of Procerion Logic Studio (0.999.361): how a loop
+# answers a step of its setpoint, one tuning beside another, and how well it keeps its setpoint.
+# Built with scripts/build-control-extension.ps1.
+schema_version = 1
+id = "org.procerion.control"
+name = "Control analysis"
+version = "0.1.0"
+kind = "tools"
+status = "tools-ready"
+
+[i18n.nb]
+name = "Reguleringsanalyse"
+
+[i18n.de]
+name = "Regelungsanalyse"
+
+[i18n.fr]
+name = "Analyse de régulation"
+
+[[tools]]
+id = "loop"
+name = "Control analysis"
+description = "Step response, dead time, rise, overshoot, settling and oscillation of a control loop, one tuning beside another, and how well the loop keeps its setpoint, as panels in the views of the scope."
+scope = "analysis"
+arguments = ["--language", "{language}"]
+executables = { windows = "bin/windows-x86_64/procerion-control.exe", linux = "bin/linux-x86_64/procerion-control", macos = "bin/macos-aarch64/procerion-control" }
+
+[tools.i18n.nb]
+name = "Reguleringsanalyse"
+description = "Sprangrespons, dødtid, stigetid, oversving, innsvingning og pendling for en reguleringssløyfe, én innstilling ved siden av en annen, og hvor godt sløyfen holder settpunktet, som paneler i skopets visninger."
+
+[tools.i18n.de]
+name = "Regelungsanalyse"
+description = "Sprungantwort, Totzeit, Anstieg, Überschwingen, Einschwingen und Schwingung eines Regelkreises, eine Einstellung neben der anderen, und wie gut der Sollwert gehalten wird, als Bereiche in den Ansichten des Oszilloskops."
+
+[tools.i18n.fr]
+name = "Analyse de régulation"
+description = "Réponse à l'échelon, temps mort, montée, dépassement, stabilisation et oscillation d'une boucle, un réglage à côté d'un autre, et la tenue de la consigne, comme panneaux dans les vues de l'oscilloscope."

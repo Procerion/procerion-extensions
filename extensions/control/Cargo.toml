@@ -1,0 +1,11 @@
+[package]
+name = "procerion-control"
+description = "Control loop analysis for the scope of Procerion Logic Studio: step responses, tuning compared and how well a loop keeps its setpoint"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.363" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.363" }

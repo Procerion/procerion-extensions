@@ -1,11 +1,12 @@
 # Power system analysis for the scope of Procerion Logic Studio (0.999.357): phasors,
-# symmetrical components, unbalance, power and harmonics of up to three voltages and currents.
+# symmetrical components, unbalance, power, energy, impedance and harmonics of up to three
+# voltages and currents. 0.2.0 and later need Studio 0.999.359.
 # The first package with an analysis (`scope = "analysis"`); built with
 # scripts/build-power-extension.ps1.
 schema_version = 1
 id = "org.procerion.power"
 name = "Power analysis"
-version = "0.1.0"
+version = "0.4.0"
 kind = "tools"
 status = "tools-ready"
 
@@ -21,19 +22,19 @@ name = "Analyse de réseau"
 [[tools]]
 id = "power"
 name = "Power analysis"
-description = "Phasors, symmetrical components, unbalance, power and harmonics of three voltages and currents, as panels in the views of the scope."
+description = "Phasors, symmetrical components, unbalance, power, energy, impedance and harmonics of three voltages and currents, as panels in the views of the scope."
 scope = "analysis"
 arguments = ["--language", "{language}"]
 executables = { windows = "bin/windows-x86_64/procerion-power.exe", linux = "bin/linux-x86_64/procerion-power", macos = "bin/macos-aarch64/procerion-power" }
 
 [tools.i18n.nb]
 name = "Kraftanalyse"
-description = "Fasorer, sekvenskomponenter, usymmetri, effekt og overharmoniske for tre spenninger og strømmer, som paneler i skopets visninger."
+description = "Fasorer, sekvenskomponenter, usymmetri, effekt, energi, impedans og overharmoniske for tre spenninger og strømmer, som paneler i skopets visninger."
 
 [tools.i18n.de]
 name = "Netzanalyse"
-description = "Zeiger, symmetrische Komponenten, Unsymmetrie, Leistung und Oberschwingungen von drei Spannungen und Strömen, als Bereiche in den Ansichten des Oszilloskops."
+description = "Zeiger, symmetrische Komponenten, Unsymmetrie, Leistung, Energie, Impedanz und Oberschwingungen von drei Spannungen und Strömen, als Bereiche in den Ansichten des Oszilloskops."
 
 [tools.i18n.fr]
 name = "Analyse de réseau"
-description = "Phaseurs, composantes symétriques, déséquilibre, puissance et harmoniques de trois tensions et courants, comme panneaux dans les vues de l'oscilloscope."
+description = "Phaseurs, composantes symétriques, déséquilibre, puissance, énergie, impédance et harmoniques de trois tensions et courants, comme panneaux dans les vues de l'oscilloscope."

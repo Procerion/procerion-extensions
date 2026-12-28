@@ -31,9 +31,26 @@ impl C {
     pub fn scaled(self, k: f64) -> C {
         C { re: self.re * k, im: self.im * k }
     }
+    pub fn over(self, other: C) -> Option<C> {
+        let d = other.re * other.re + other.im * other.im;
+        (d > 0.).then(|| self.times(C { im: -other.im, ..other }).scaled(1. / d))
+    }
     pub fn turned(self, degrees: f64) -> C {
         self.times(C::polar(1., degrees))
     }
+}
+
+/// Three values that add up to 0, such as the voltages between the phases or the currents of a
+/// network without neutral: the third from the two others when only it is missing.
+pub fn complete(v: [Option<C>; 3]) -> [Option<C>; 3] {
+    [0, 1, 2].map(|p| v[p].or_else(|| Some(v[(p + 1) % 3]?.plus(v[(p + 2) % 3]?).scaled(-1.))))
+}
+
+/// The voltages of the phases to their centre, from those between them (1-2, 2-3 and 3-1). With
+/// currents that add up to 0 the power is the same whatever point the voltages are taken to.
+pub fn to_centre(between: [Option<C>; 3]) -> [Option<C>; 3] {
+    let v = complete(between);
+    [0, 1, 2].map(|p| Some(v[p]?.plus(v[(p + 2) % 3]?.scaled(-1.)).scaled(1. / 3.)))
 }
 
 /// An angle in degrees from -180 (not itself) to 180.

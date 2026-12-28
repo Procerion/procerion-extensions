@@ -1,11 +1,11 @@
 [package]
 name = "procerion-power"
 description = "Power system analysis for the scope of Procerion Logic Studio: phasors, symmetrical components, unbalance and harmonics of three voltages and currents"
-version = "0.1.0"
+version = "0.4.0"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
-plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.358" }
-procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.358" }
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.363" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.363" }

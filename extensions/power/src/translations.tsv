@@ -28,11 +28,8 @@ Høyeste THD U	Highest THD U	Höchster THD U	THD U le plus élevé
 EN 50160: høyst 8 %, som timinuttersverdier. Dette er øyeblikket i visningen.	EN 50160: at most 8 %, as means of ten minutes. This is the moment in view.	EN 50160: höchstens 8 %, als Zehnminutenwerte. Dies ist der sichtbare Moment.	EN 50160 : au plus 8 %, en moyennes de dix minutes. Ceci est l'instant affiché.
 Overharmoniske krever de samplede kurvene, med flere samplinger per periode.	Harmonics need the sampled waves, with more samples per period.	Oberschwingungen brauchen die abgetasteten Kurven mit mehr Abtastwerten pro Periode.	Les harmoniques exigent les ondes échantillonnées, avec plus d'échantillons par période.
 Ingen samplede kurver.	No sampled waves.	Keine abgetasteten Kurven.	Aucune onde échantillonnée.
-Fase til nøytral, i volt.	Phase to neutral, in volts.	Leiter gegen Neutralleiter, in Volt.	Phase-neutre, en volts.
-I ampere, positiv mot lasten.	In amperes, positive towards the load.	In Ampere, positiv zur Last hin.	En ampères, positif vers la charge.
 Grader etter spenning 1, omtrent -120. Bare for kanaler som holder effektivverdier.	Degrees after voltage 1, about -120. Only for channels that hold RMS values.	Grad nach Spannung 1, etwa -120. Nur für Kanäle mit Effektivwerten.	Degrés par rapport à la tension 1, environ -120. Seulement pour des canaux en valeurs efficaces.
 Grader etter spenning 1, omtrent 120. Bare for kanaler som holder effektivverdier.	Degrees after voltage 1, about 120. Only for channels that hold RMS values.	Grad nach Spannung 1, etwa 120. Nur für Kanäle mit Effektivwerten.	Degrés par rapport à la tension 1, environ 120. Seulement pour des canaux en valeurs efficaces.
-Hvor mye strømmen ligger etter spenningen sin, i grader. Bare for kanaler som holder effektivverdier.	How far the current lags its voltage, in degrees. Only for channels that hold RMS values.	Wie weit der Strom seiner Spannung nacheilt, in Grad. Nur für Kanäle mit Effektivwerten.	Retard du courant sur sa tension, en degrés. Seulement pour des canaux en valeurs efficaces.
 I Hz. Bare for kanaler som holder effektivverdier; ellers finnes den i spenning 1.	In Hz. Only for channels that hold RMS values; otherwise it is found in voltage 1.	In Hz. Nur für Kanäle mit Effektivwerten; sonst wird sie aus Spannung 1 ermittelt.	En Hz. Seulement pour des canaux en valeurs efficaces ; sinon elle est trouvée dans la tension 1.
 Spenning {}	Voltage {}	Spannung {}	Tension {}
 Strøm {}	Current {}	Strom {}	Courant {}
@@ -55,7 +52,6 @@ Dreieretning	Rotation	Drehrichtung	Rotation
 Rekkefølgen fasene når toppen i.	The order the phases pass their peak in.	Reihenfolge, in der die Phasen ihr Maximum erreichen.	Ordre dans lequel les phases passent par leur crête.
 Fasenavn	Phase names	Phasennamen	Noms des phases
 Nominell spenning [V]	Nominal voltage [V]	Nennspannung [V]	Tension nominale [V]
-Fase til nøytral. Ytterste ring er 1,2 ganger denne.	Phase to neutral. The outer ring is 1.2 times this.	Leiter gegen Neutralleiter. Der äußere Ring ist das 1,2-Fache.	Phase-neutre. L'anneau extérieur vaut 1,2 fois cette valeur.
 Perioder	Periods	Perioden	Périodes
 Hvor mange perioder verdiene regnes over, rundt markør A eller de nyeste.	How many periods the values are worked out over, around cursor A or the newest.	Über wie viele Perioden gerechnet wird, um Cursor A oder die neuesten.	Nombre de périodes pour le calcul, autour du curseur A ou les plus récentes.
 Fasordiagram	Phasor diagram	Zeigerdiagramm	Diagramme de Fresnel
@@ -74,3 +70,70 @@ Strømkurver	Current waves	Stromkurven	Ondes de courant
 Fasorer	Phasors	Zeiger	Phaseurs
 Effektkvalitet	Power quality	Netzqualität	Qualité de l'énergie
 Referansen for vinklene er 0 eller har ingen kanal.	The reference for the angles is 0 or has no channel.	Die Referenz der Winkel ist 0 oder hat keinen Kanal.	La référence des angles est nulle ou n'a pas de canal.
+Spennings- og strømkurver	Voltage and current waves	Spannungs- und Stromkurven	Ondes de tension et de courant
+Effekt over tid (P, Q, S)	Power over time (P, Q, S)	Leistung über der Zeit (P, Q, S)	Puissance dans le temps (P, Q, S)
+Effekttrekant	Power triangle	Leistungsdreieck	Triangle des puissances
+Spenning og cos φ over tid	Voltage and cos φ over time	Spannung und cos φ über der Zeit	Tension et cos φ dans le temps
+Effekt per fase (grunnharmonisk)	Power per phase (fundamental)	Leistung je Phase (Grundschwingung)	Puissance par phase (fondamental)
+Energi over tid	Energy over time	Energie über der Zeit	Énergie dans le temps
+Energi	Energy	Energie	Énergie
+Impedansplan (R/X)	Impedance plane (R/X)	Impedanzebene (R/X)	Plan d'impédance (R/X)
+Impedans (grunnharmonisk)	Impedance (fundamental)	Impedanz (Grundschwingung)	Impédance (fondamental)
+Impedans over tid	Impedance over time	Impedanz über der Zeit	Impédance dans le temps
+Impedansvinkel over tid	Impedance angle over time	Impedanzwinkel über der Zeit	Angle d'impédance dans le temps
+Effekt og energi	Power and energy	Leistung und Energie	Puissance et énergie
+Impedans	Impedance	Impedanz	Impédance
+Effekt krever spenningen og strømmen i en fase, med vinkelen mellom dem.	Power needs the voltage and the current of a phase, with the angle between them.	Die Leistung braucht Spannung und Strom einer Phase mit dem Winkel dazwischen.	La puissance demande la tension et le courant d'une phase, avec l'angle entre eux.
+Impedans krever en spenning og en strøm som ikke er 0, med vinkelen mellom dem.	Impedance needs a voltage and a current that is not 0, with the angle between them.	Die Impedanz braucht eine Spannung und einen Strom ungleich 0 mit dem Winkel dazwischen.	L'impédance demande une tension et un courant non nul, avec l'angle entre eux.
+Start	Start	Start	Début
+Sløyfe	Loop	Schleife	Boucle
+Sone	Zone	Zone	Zone
+Sone {}	Zone {}	Zone {}	Zone {}
+Perioder per punkt	Periods per point	Perioden je Punkt	Périodes par point
+Hvor mange perioder hvert punkt av effekt og impedans over tid regnes over. Rundt en brå endring blander et punkt før og etter.	How many periods each point of power and impedance over time is worked out over. Around a sudden change a point mixes before and after.	Über wie viele Perioden jeder Punkt von Leistung und Impedanz über der Zeit berechnet wird. Bei einer plötzlichen Änderung mischt ein Punkt vorher und nachher.	Sur combien de périodes chaque point de puissance et d'impédance dans le temps est calculé. Autour d'un changement brusque, un point mélange l'avant et l'après.
+Positiv strøm	Positive current	Positiver Strom	Courant positif
+Hvilken vei strømtransformatorene teller. Å snu den bytter energi inn og ut, og snur impedansen en halv omdreining.	Which way the current transformers count. Turning it swaps energy in and out, and turns the impedance half a turn.	In welche Richtung die Stromwandler zählen. Umkehren vertauscht bezogene und gelieferte Energie und dreht die Impedanz um 180°.	Le sens de comptage des transformateurs de courant. L'inverser échange l'énergie reçue et fournie et tourne l'impédance d'un demi-tour.
+Mot lasten	Towards the load	Zur Last	Vers la charge
+Mot kilden	Towards the source	Zur Quelle	Vers la source
+Impedans for	Impedance of	Impedanz von	Impédance de
+En fase mot nøytral, uten kompensasjon for jordreturen, eller mellom to faser.	A phase to neutral, without compensation for the earth return, or between two phases.	Eine Phase gegen Neutral, ohne Kompensation der Erdrückleitung, oder zwischen zwei Phasen.	Une phase au neutre, sans compensation du retour par la terre, ou entre deux phases.
+Hver fase	Each phase	Jede Phase	Chaque phase
+Mellom faser	Between phases	Zwischen Phasen	Entre phases
+Referansesoner	Reference zones	Referenzzonen	Zones de référence
+To områder å sammenligne med. De er ikke innstillingene i et vern.	Two areas to compare with. They are not the settings of a relay.	Zwei Flächen zum Vergleichen. Sie sind nicht die Einstellungen eines Schutzrelais.	Deux zones de comparaison. Ce ne sont pas les réglages d'un relais.
+Skjul	Hide	Ausblenden	Masquer
+Sone 1, rekkevidde [Ω]	Zone 1, reach [Ω]	Zone 1, Reichweite [Ω]	Zone 1, portée [Ω]
+Sone 2, rekkevidde [Ω]	Zone 2, reach [Ω]	Zone 2, Reichweite [Ω]	Zone 2, portée [Ω]
+Langs linjevinkelen.	Along the line's angle.	Entlang des Leitungswinkels.	Le long de l'angle de la ligne.
+Resistiv rekkevidde [Ω]	Resistive reach [Ω]	Resistive Reichweite [Ω]	Portée résistive [Ω]
+Hvor langt til høyre for linjen sonene går.	How far to the right of the line the zones go.	Wie weit die Zonen rechts von der Leitung reichen.	Jusqu'où les zones vont à droite de la ligne.
+Linjevinkel [°]	Line angle [°]	Leitungswinkel [°]	Angle de la ligne [°]
+Energi telles under opptak, fra RMS-verdiene og fasevinklene til strømmene.	Energy is counted while recording, from the RMS values and the phase angles of the currents.	Energie wird während der Aufzeichnung gezählt, aus den Effektivwerten und den Phasenwinkeln der Ströme.	L'énergie est comptée pendant l'enregistrement, à partir des valeurs efficaces et des déphasages des courants.
+Energi telles under opptak, fra spenningen og strømmen i hver fase.	Energy is counted while recording, from the voltage and the current of each phase.	Energie wird während der Aufzeichnung gezählt, aus Spannung und Strom jeder Phase.	L'énergie est comptée pendant l'enregistrement, à partir de la tension et du courant de chaque phase.
+Energi inn	Energy in	Energie bezogen	Énergie reçue
+Energi ut	Energy out	Energie geliefert	Énergie fournie
+Aktiv energi mot lasten, med alle overharmoniske samplingene holder. Inn eller ut avgjøres hvert 200. ms.	Active energy towards the load, with every harmonic the samples hold. In or out is decided every 200 ms.	Wirkenergie zur Last, mit allen Oberschwingungen in den Abtastwerten. Bezogen oder geliefert wird alle 200 ms entschieden.	Énergie active vers la charge, avec toutes les harmoniques des échantillons. Reçue ou fournie est décidé toutes les 200 ms.
+Aktiv energi mot kilden.	Active energy towards the source.	Wirkenergie zur Quelle.	Énergie active vers la source.
+Telt	Counted	Gezählt	Compté
+Siden opptaket startet eller tellerne ble nullstilt. De slutter med opptaket: et register som skal vare, hører hjemme i PLS-programmet.	Since the recording started or the counters were set to zero. They end with the recording: a register that must last belongs in the PLC program.	Seit Beginn der Aufzeichnung oder dem Nullstellen. Die Zähler enden mit der Aufzeichnung: Ein dauerhaftes Register gehört ins SPS-Programm.	Depuis le début de l'enregistrement ou la remise à zéro. Les compteurs finissent avec l'enregistrement : un registre durable a sa place dans le programme de l'automate.
+Ikke telt	Not counted	Nicht gezählt	Non compté
+Samplinger gikk tapt her, eller hadde ingen verdi.	Samples were lost here, or had no value.	Hier gingen Abtastwerte verloren oder hatten keinen Wert.	Des échantillons ont été perdus ici ou n'avaient pas de valeur.
+Nullstill	Set to zero	Nullstellen	Remettre à zéro
+Teller fra 0 fra nå av. Opptaket endres ikke.	Counts from 0 from now on. The recording is not changed.	Zählt ab jetzt von 0. Die Aufzeichnung bleibt unverändert.	Compte à partir de 0 dès maintenant. L'enregistrement n'est pas modifié.
+I volt, fase mot nøytral. I et nett uten nøytral: mellom fasene 1-2, 2-3 og 3-1; to av dem er nok.	In volts, phase to neutral. In a network without neutral: between phases 1-2, 2-3 and 3-1; two of them are enough.	In Volt, Phase gegen Neutral. In einem Netz ohne Neutralleiter: zwischen den Phasen 1-2, 2-3 und 3-1; zwei davon genügen.	En volts, phase-neutre. Dans un réseau sans neutre : entre les phases 1-2, 2-3 et 3-1 ; deux suffisent.
+I ampere, positiv mot lasten. I et nett uten nøytral er to av de tre nok.	In amperes, positive towards the load. In a network without neutral two of the three are enough.	In Ampere, positiv zur Last. In einem Netz ohne Neutralleiter genügen zwei der drei.	En ampères, positif vers la charge. Dans un réseau sans neutre, deux des trois suffisent.
+Hvor langt strømmen ligger etter fasespenningen sin, i grader (uten nøytral: spenningen mot midtpunktet mellom fasene). Bare for kanaler som holder RMS-verdier.	How far the current lags its phase voltage, in degrees (without neutral: the voltage to the centre of the phases). Only for channels that hold RMS values.	Wie weit der Strom seiner Phasenspannung nacheilt, in Grad (ohne Neutralleiter: der Spannung zum Mittelpunkt der Phasen). Nur für Kanäle mit Effektivwerten.	Retard du courant sur sa tension de phase, en degrés (sans neutre : la tension par rapport au centre des phases). Seulement pour les voies qui contiennent des valeurs efficaces.
+Fase mot nøytral, eller mellom faser uten nøytral. Den ytre ringen er 1,2 ganger dette.	Phase to neutral, or between phases without neutral. The outer ring is 1.2 times this.	Phase gegen Neutral, ohne Neutralleiter zwischen den Phasen. Der äußere Ring ist das 1,2-Fache davon.	Phase-neutre, ou entre phases sans neutre. L'anneau extérieur vaut 1,2 fois cette valeur.
+Nett	Network	Netz	Réseau
+Med nøytral	With neutral	Mit Neutralleiter	Avec neutre
+Uten nøytral	Without neutral	Ohne Neutralleiter	Sans neutre
+Med nøytral (TN, 230/400 V) er spenningene fase mot nøytral. Uten (IT og TT, 230 V) er de mellom fasene, og effekten regnes av dem og strømmene.	With neutral (TN, 230/400 V) the voltages are phase to neutral. Without (IT and TT, 230 V) they are between the phases, and power is worked out from them and the currents.	Mit Neutralleiter (TN, 230/400 V) liegen die Spannungen zwischen Phase und Neutral. Ohne (IT und TT, 230 V) liegen sie zwischen den Phasen, und die Leistung wird aus ihnen und den Strömen berechnet.	Avec neutre (TN, 230/400 V), les tensions sont phase-neutre. Sans neutre (IT et TT, 230 V), elles sont entre phases, et la puissance est calculée à partir d'elles et des courants.
+Uten nøytral krever effekt minst to spenninger mellom faser og to strømmer, med vinklene.	Without neutral, power needs at least two voltages between phases and two currents, with their angles.	Ohne Neutralleiter braucht die Leistung mindestens zwei Spannungen zwischen den Phasen und zwei Ströme mit ihren Winkeln.	Sans neutre, la puissance demande au moins deux tensions entre phases et deux courants, avec leurs angles.
+U mot midtpunkt [V]	U to centre [V]	U zum Mittelpunkt [V]	U au centre [V]
+Spenningene ser ut til å være mellom faser, etter navnene: velg «Uten nøytral» under Nett.	The voltages look like those between phases, by their names: choose «Without neutral» under Network.	Die Spannungen liegen den Namen nach zwischen den Phasen: «Ohne Neutralleiter» unter Netz wählen.	D'après leurs noms, les tensions sont entre phases : choisissez « Sans neutre » sous Réseau.
+Uten nøytral er summen av spenningene mellom fasene alltid 0: nullsekvensen kan ikke ses i dem.	Without neutral the voltages between the phases always add up to 0: the zero sequence cannot be seen in them.	Ohne Neutralleiter ist die Summe der Spannungen zwischen den Phasen immer 0: Das Nullsystem ist darin nicht sichtbar.	Sans neutre, la somme des tensions entre phases est toujours nulle : la composante homopolaire n'y est pas visible.
+Kraftsystemer	Power systems	Energiesysteme	Réseaux électriques
+Spenninger og strømmer som vektorer, med sekvenskomponenter og usymmetri	Voltages and currents as vectors, with sequence components and unbalance	Spannungen und Ströme als Zeiger, mit symmetrischen Komponenten und Unsymmetrie	Tensions et courants en vecteurs, avec composantes symétriques et déséquilibre
+Overharmoniske med grensene i EN 50160, forvrengning og effekt per fase	Harmonics with the limits of EN 50160, distortion and power per phase	Oberschwingungen mit den Grenzen der EN 50160, Verzerrung und Leistung je Phase	Harmoniques avec les limites de l'EN 50160, distorsion et puissance par phase
+Aktiv og reaktiv effekt over tid, effekttrekanten, og energi inn og ut	Active and reactive power over time, the power triangle, and energy in and out	Wirk- und Blindleistung über der Zeit, Leistungsdreieck sowie bezogene und gelieferte Energie	Puissance active et réactive dans le temps, triangle des puissances, énergie reçue et fournie
+Impedansen sett fra målingen, i R/X-planet med referansesoner	The impedance seen from the measurement, in the R/X plane with reference zones	Die Impedanz von der Messung aus, in der R/X-Ebene mit Referenzzonen	L'impédance vue de la mesure, dans le plan R/X avec zones de référence

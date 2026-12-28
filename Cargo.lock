@@ -227,7 +227,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.358#11a08ec5ab11a83358ddfc7ff8af3fe2ed0e0bdd"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.363#35e4a3ec669981783d16286974562ab98f4f78d1"
 dependencies = [
  "base64",
  "procerion-i18n",
@@ -256,6 +256,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "procerion-control"
+version = "0.1.0"
+dependencies = [
+ "plc-runtime-client",
+ "procerion-i18n",
+]
+
+[[package]]
 name = "procerion-homeassistant"
 version = "0.1.1"
 dependencies = [
@@ -280,9 +288,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "procerion-hvac"
+version = "0.1.0"
+dependencies = [
+ "plc-runtime-client",
+ "procerion-i18n",
+]
+
+[[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.358#11a08ec5ab11a83358ddfc7ff8af3fe2ed0e0bdd"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.363#35e4a3ec669981783d16286974562ab98f4f78d1"
 
 [[package]]
 name = "procerion-ocpp"
@@ -306,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "procerion-power"
-version = "0.1.0"
+version = "0.4.0"
 dependencies = [
  "plc-runtime-client",
  "procerion-i18n",

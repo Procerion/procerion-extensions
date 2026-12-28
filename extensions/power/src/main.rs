@@ -6,7 +6,7 @@ fn main() {
     procerion_i18n::install(&[procerion_power::CATALOG]);
     procerion_i18n::apply_language_argument(&args);
     let (input, output) = (std::io::stdin().lock(), std::io::stdout().lock());
-    if let Err(error) = plc_runtime_client::analysis::serve(&mut procerion_power::Power, input, output) {
+    if let Err(error) = plc_runtime_client::analysis::serve(&mut procerion_power::Power::default(), input, output) {
         eprintln!("{error}");
         std::process::exit(1);
     }

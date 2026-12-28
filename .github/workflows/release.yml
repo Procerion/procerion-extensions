@@ -41,6 +41,8 @@ jobs:
           ./scripts/build-homeassistant-extension.ps1
           ./scripts/build-openecraft-extension.ps1
           ./scripts/build-power-extension.ps1
+          ./scripts/build-control-extension.ps1
+          ./scripts/build-hvac-extension.ps1
 
       # The macOS and Linux jobs add their programs; the Linux job writes the zip files.
       - name: Keep the packages
@@ -74,6 +76,8 @@ jobs:
           ./scripts/build-homeassistant-extension.ps1 -NoArm
           ./scripts/build-openecraft-extension.ps1
           ./scripts/build-power-extension.ps1
+          ./scripts/build-control-extension.ps1
+          ./scripts/build-hvac-extension.ps1
       # As a tar, so the programs keep their modes on the way to the Linux job.
       - name: Pack the packages
         run: tar -czf packages.tar.gz packages
@@ -113,6 +117,8 @@ jobs:
           ./scripts/build-homeassistant-extension.ps1 -NoArm
           ./scripts/build-openecraft-extension.ps1
           ./scripts/build-power-extension.ps1
+          ./scripts/build-control-extension.ps1
+          ./scripts/build-hvac-extension.ps1
 
       - name: Put the release together
         run: |

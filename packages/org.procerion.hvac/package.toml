@@ -1,0 +1,38 @@
+# Ventilation analysis for the scope of Procerion Logic Studio (0.999.362): moist air, and the
+# heat recovery, fans and filters of an air handling unit.
+# Built with scripts/build-hvac-extension.ps1.
+schema_version = 1
+id = "org.procerion.hvac"
+name = "Ventilation analysis"
+version = "0.1.0"
+kind = "tools"
+status = "tools-ready"
+
+[i18n.nb]
+name = "Ventilasjonsanalyse"
+
+[i18n.de]
+name = "Lüftungsanalyse"
+
+[i18n.fr]
+name = "Analyse de ventilation"
+
+[[tools]]
+id = "ventilation"
+name = "Ventilation analysis"
+description = "Moist air in the T-x or Mollier diagram with water content, dew point, enthalpy and wet bulb, and the heat recovery, heating, SFP, air balance and filters of an air handling unit, as panels in the views of the scope."
+scope = "analysis"
+arguments = ["--language", "{language}"]
+executables = { windows = "bin/windows-x86_64/procerion-hvac.exe", linux = "bin/linux-x86_64/procerion-hvac", macos = "bin/macos-aarch64/procerion-hvac" }
+
+[tools.i18n.nb]
+name = "Ventilasjonsanalyse"
+description = "Fuktig luft i T-x- eller Mollier-diagram med vanninnhold, duggpunkt, entalpi og våtkuletemperatur, og varmegjenvinning, oppvarming, SFP, luftbalanse og filtre for et ventilasjonsaggregat, som paneler i skopets visninger."
+
+[tools.i18n.de]
+name = "Lüftungsanalyse"
+description = "Feuchte Luft im T-x- oder Mollier-Diagramm mit Wassergehalt, Taupunkt, Enthalpie und Feuchtkugeltemperatur, dazu Wärmerückgewinnung, Erwärmung, SFP, Luftbilanz und Filter eines Lüftungsgeräts, als Bereiche in den Ansichten des Oszilloskops."
+
+[tools.i18n.fr]
+name = "Analyse de ventilation"
+description = "Air humide dans le diagramme T-x ou de Mollier avec teneur en eau, point de rosée, enthalpie et bulbe humide, et récupération de chaleur, chauffage, SFP, équilibre des débits et filtres d'une centrale de traitement d'air, comme panneaux dans les vues de l'oscilloscope."
