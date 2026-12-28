@@ -1,0 +1,17 @@
+# What Studio's extension page tells about the package (docs/WRITING-AN-EXTENSION.md).
+category = "plc"
+icon = "phone"
+publisher = "Procerion"
+license = "Sustainable Use License 1.0"
+homepage = "https://github.com/Procerion/procerion-extensions"
+studio = "0.999.298"
+summary = "The program’s variables as accessories in the Home app on iPhone, iPad and Mac."
+
+[i18n.nb]
+summary = "Programmets variabler som tilbehør i Hjem-appen på iPhone, iPad og Mac."
+
+[i18n.de]
+summary = "Die Variablen des Programms als Geräte in der Home-App auf iPhone, iPad und Mac."
+
+[i18n.fr]
+summary = "Les variables du programme comme accessoires dans l’app Maison sur iPhone, iPad et Mac."

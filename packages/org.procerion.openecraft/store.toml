@@ -1,0 +1,17 @@
+# What Studio's extension page tells about the package (docs/WRITING-AN-EXTENSION.md).
+category = "engineering"
+icon = "drawing"
+publisher = "Procerion"
+license = "Sustainable Use License 1.0"
+homepage = "https://github.com/Procerion/procerion-extensions"
+studio = "0.999.351"
+summary = "Take cards, channels and function texts from an OpenECraft drawing into the PLC project."
+
+[i18n.nb]
+summary = "Ta kort, kanaler og funksjonstekster fra en OpenECraft-tegning inn i PLS-prosjektet."
+
+[i18n.de]
+summary = "Karten, Kanäle und Funktionstexte aus einer OpenECraft-Zeichnung in das SPS-Projekt übernehmen."
+
+[i18n.fr]
+summary = "Reprendre les cartes, voies et textes de fonction d’un dessin OpenECraft dans le projet automate."

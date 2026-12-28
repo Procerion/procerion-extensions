@@ -1,0 +1,17 @@
+# What Studio's extension page tells about the package (docs/WRITING-AN-EXTENSION.md).
+category = "plc"
+icon = "car"
+publisher = "Procerion"
+license = "Sustainable Use License 1.0"
+homepage = "https://github.com/Procerion/procerion-extensions"
+studio = "0.999.314"
+summary = "The PLC as an OCPP 1.6 central system: see, limit, start and stop EV chargers from the program."
+
+[i18n.nb]
+summary = "PLS-en som OCPP 1.6-sentralsystem: se, begrens, start og stopp elbilladere fra programmet."
+
+[i18n.de]
+summary = "Die SPS als OCPP-1.6-Zentralsystem: Ladestationen aus dem Programm sehen, begrenzen, starten und stoppen."
+
+[i18n.fr]
+summary = "L’automate comme système central OCPP 1.6 : voir, limiter, démarrer et arrêter des bornes de recharge depuis le programme."
