@@ -2,7 +2,7 @@
 category = "plc"
 icon = "car"
 publisher = "Procerion"
-license = "Sustainable Use License 1.0"
+license = "MIT OR Apache-2.0"
 homepage = "https://github.com/Procerion/procerion-extensions"
 studio = "0.999.314"
 summary = "The PLC as an OCPP 1.6 central system: see, limit, start and stop EV chargers from the program."

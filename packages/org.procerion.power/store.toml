@@ -2,7 +2,7 @@
 category = "scope"
 icon = "power"
 publisher = "Procerion"
-license = "Sustainable Use License 1.0"
+license = "MIT OR Apache-2.0"
 homepage = "https://github.com/Procerion/procerion-extensions"
 studio = "0.999.361"
 summary = "Phasors, unbalance, power, energy, harmonics and impedance of a three-phase network, in the scope."

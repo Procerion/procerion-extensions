@@ -2,7 +2,7 @@
 category = "plc"
 icon = "phone"
 publisher = "Procerion"
-license = "Sustainable Use License 1.0"
+license = "MIT OR Apache-2.0"
 homepage = "https://github.com/Procerion/procerion-extensions"
 studio = "0.999.298"
 summary = "The program’s variables as accessories in the Home app on iPhone, iPad and Mac."
