@@ -80,6 +80,7 @@ fn main() -> eframe::Result<()> {
         &title,
         eframe::NativeOptions {
             viewport: egui::ViewportBuilder::default()
+                .with_icon(procerion_ui::icon())
                 .with_title(&title)
                 .with_inner_size([1180.0, 780.0])
                 .with_min_inner_size([720.0, 480.0]),
