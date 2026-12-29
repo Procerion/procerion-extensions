@@ -1,0 +1,17 @@
+# What Studio's extension page tells about the package (docs/WRITING-AN-EXTENSION.md).
+category = "scope"
+icon = "gauge"
+publisher = "Procerion"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/Procerion/procerion-extensions"
+studio = "0.999.371"
+summary = "Measurements from instruments as channels in the scope, beside the PLC's variables. The first one is simulated."
+
+[i18n.nb]
+summary = "Målinger fra instrumenter som kanaler i skopet, ved siden av PLS-ens variabler. Det første er simulert."
+
+[i18n.de]
+summary = "Messwerte von Geräten als Kanäle im Oszilloskop, neben den Variablen der SPS. Das erste ist simuliert."
+
+[i18n.fr]
+summary = "Les mesures d’instruments comme voies de l’oscilloscope, à côté des variables de l’automate. Le premier est simulé."

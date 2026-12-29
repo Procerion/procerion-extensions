@@ -1,0 +1,38 @@
+# Measuring instruments for the scope of Procerion Logic Studio (0.999.371): their measurements
+# become channels beside the PLC's variables. The first is simulated.
+# Built with scripts/build-instruments-extension.ps1.
+schema_version = 1
+id = "org.procerion.instruments"
+name = "Measuring instruments"
+version = "0.1.0"
+kind = "tools"
+status = "tools-ready"
+
+[i18n.nb]
+name = "Måleinstrumenter"
+
+[i18n.de]
+name = "Messgeräte"
+
+[i18n.fr]
+name = "Instruments de mesure"
+
+[[tools]]
+id = "simulated"
+name = "Simulated instrument"
+description = "An air meter, a power analyser or a multimeter that is not there, to try the scope without equipment."
+scope = "instrument"
+arguments = ["simulated", "--language", "{language}"]
+executables = { windows = "bin/windows-x86_64/procerion-instruments.exe", linux = "bin/linux-x86_64/procerion-instruments", macos = "bin/macos-aarch64/procerion-instruments" }
+
+[tools.i18n.nb]
+name = "Simulert instrument"
+description = "En luftmåler, en effektanalysator eller et multimeter som ikke finnes, for å prøve skopet uten utstyr."
+
+[tools.i18n.de]
+name = "Simuliertes Instrument"
+description = "Ein Luftmessgerät, ein Leistungsanalysator oder ein Multimeter, das es nicht gibt, um das Oszilloskop ohne Geräte zu erproben."
+
+[tools.i18n.fr]
+name = "Instrument simulé"
+description = "Un appareil pour l'air, un analyseur de puissance ou un multimètre qui n'existe pas, pour essayer l'oscilloscope sans matériel."

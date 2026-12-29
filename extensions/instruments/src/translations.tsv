@@ -1,0 +1,19 @@
+Lufttemperatur	Air temperature	Lufttemperatur	Température de l’air
+Relativ fuktighet	Relative humidity	Relative Feuchte	Humidité relative
+Kanaltrykk	Duct pressure	Kanaldruck	Pression en gaine
+Luftmengde	Airflow	Volumenstrom	Débit d’air
+Spenning L{}	Voltage L{}	Spannung L{}	Tension L{}
+Strøm L{}	Current L{}	Strom L{}	Courant L{}
+Spenning	Voltage	Spannung	Tension
+Instrument	Instrument	Instrument	Instrument
+Luftmåler (temperatur, fuktighet, trykk, luftmengde)	Air meter (temperature, humidity, pressure, airflow)	Luftmessgerät (Temperatur, Feuchte, Druck, Volumenstrom)	Appareil pour l’air (température, humidité, pression, débit)
+Effektanalysator (tre spenninger og strømmer)	Power analyser (three voltages and currents)	Leistungsanalysator (drei Spannungen und Ströme)	Analyseur de puissance (trois tensions et courants)
+Multimeter (én spenning)	Multimeter (one voltage)	Multimeter (eine Spannung)	Multimètre (une tension)
+Støy	Noise	Rauschen	Bruit
+1 er det et slikt instrument vanligvis har, 0 er ingen	1 is what such an instrument usually has, 0 is none	1 ist das Übliche für ein solches Gerät, 0 ist keines	1 est l’habituel pour un tel appareil, 0 aucun
+Mister kontakten etter (s)	Loses contact after (s)	Verliert den Kontakt nach (s)	Perd le contact après (s)
+For å se hva som skjer når en kabel løsner; 0: aldri	To see what happens when a cable comes loose; 0: never	Um zu sehen, was bei einem losen Kabel geschieht; 0: nie	Pour voir ce qui se passe quand un câble se détache ; 0 : jamais
+simulert	simulated	simuliert	simulé
+Instrumentet har ingen kanal {}.	The instrument has no channel {}.	Das Instrument hat keinen Kanal {}.	L’instrument n’a pas de voie {}.
+Instrumentet kan ikke måle så ofte.	The instrument cannot measure that often.	Das Instrument kann nicht so oft messen.	L’instrument ne peut pas mesurer aussi souvent.
+Det simulerte instrumentet mistet kontakten.	The simulated instrument lost its contact.	Das simulierte Instrument hat den Kontakt verloren.	L’instrument simulé a perdu le contact.

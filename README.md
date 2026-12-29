@@ -13,6 +13,7 @@ Procerion Logic Studio opens for a project.
 | Power analysis | `org.procerion.power` | An analysis for the scope of Logic Studio: phasors, symmetrical components, unbalance, power and harmonics of three voltages and currents (runs on the PC) |
 | Control analysis | `org.procerion.control` | An analysis for the scope of Logic Studio: step responses, one tuning beside another, oscillation and how well a loop keeps its setpoint (runs on the PC) |
 | Ventilation analysis | `org.procerion.hvac` | An analysis for the scope of Logic Studio: moist air in the T-x or Mollier diagram, and heat recovery, SFP, air balance and filters of an air handling unit (runs on the PC) |
+| Measuring instruments | `org.procerion.instruments` | Measurements as channels in the scope of Logic Studio, beside the PLC's variables; the first instrument is simulated (runs on the PC) |
 
 A service only reads and writes the variables its setup names, through the
 runtime's control port with a login of its own; the symbol configuration of the

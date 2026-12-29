@@ -227,7 +227,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.367#44dc1f01fad9b5bcd09969dce7b619460ef25557"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.371#deacbe4aa503a5c7cc222b2d4fb47b0bb5c0baca"
 dependencies = [
  "base64",
  "procerion-i18n",
@@ -298,7 +298,15 @@ dependencies = [
 [[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.367#44dc1f01fad9b5bcd09969dce7b619460ef25557"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.371#deacbe4aa503a5c7cc222b2d4fb47b0bb5c0baca"
+
+[[package]]
+name = "procerion-instruments"
+version = "0.1.0"
+dependencies = [
+ "plc-runtime-client",
+ "procerion-i18n",
+]
 
 [[package]]
 name = "procerion-ocpp"
