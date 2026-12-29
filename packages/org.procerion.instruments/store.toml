@@ -4,14 +4,14 @@ icon = "gauge"
 publisher = "Procerion"
 license = "MIT OR Apache-2.0"
 homepage = "https://github.com/Procerion/procerion-extensions"
-studio = "0.999.371"
-summary = "Measurements from instruments as channels in the scope, beside the PLC's variables. The first one is simulated."
+studio = "0.999.372"
+summary = "Measurements from instruments as channels in the scope, beside the PLC's variables. SCPI and Modbus over the network or a serial port, and a simulated one to try with."
 
 [i18n.nb]
-summary = "Målinger fra instrumenter som kanaler i skopet, ved siden av PLS-ens variabler. Det første er simulert."
+summary = "Målinger fra instrumenter som kanaler i skopet, ved siden av PLS-ens variabler. SCPI og Modbus over nettverk eller serieport, og et simulert å prøve med."
 
 [i18n.de]
-summary = "Messwerte von Geräten als Kanäle im Oszilloskop, neben den Variablen der SPS. Das erste ist simuliert."
+summary = "Messwerte von Geräten als Kanäle im Oszilloskop, neben den Variablen der SPS. SCPI und Modbus über Netzwerk oder serielle Schnittstelle, und ein simuliertes zum Ausprobieren."
 
 [i18n.fr]
-summary = "Les mesures d’instruments comme voies de l’oscilloscope, à côté des variables de l’automate. Le premier est simulé."
+summary = "Les mesures d’instruments comme voies de l’oscilloscope, à côté des variables de l’automate. SCPI et Modbus par le réseau ou un port série, et un simulé pour essayer."

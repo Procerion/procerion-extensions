@@ -11,11 +11,11 @@ publish = false
 
 [dependencies]
 procerion-ocpp = { path = "../ocpp" }
-plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.371" }
-procerion-ui = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.371" }
-procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.371", features = ["egui"] }
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373" }
+procerion-ui = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373", features = ["egui"] }
 eframe = "=0.31.1"
 serde_json = "=1.0.157"
 
 [dev-dependencies]
-procerion-ui = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.371", features = ["preview"] }
+procerion-ui = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373", features = ["preview"] }

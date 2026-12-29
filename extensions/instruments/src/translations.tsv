@@ -17,3 +17,90 @@ simulert	simulated	simuliert	simulé
 Instrumentet har ingen kanal {}.	The instrument has no channel {}.	Das Instrument hat keinen Kanal {}.	L’instrument n’a pas de voie {}.
 Instrumentet kan ikke måle så ofte.	The instrument cannot measure that often.	Das Instrument kann nicht so oft messen.	L’instrument ne peut pas mesurer aussi souvent.
 Det simulerte instrumentet mistet kontakten.	The simulated instrument lost its contact.	Das simulierte Instrument hat den Kontakt verloren.	L’instrument simulé a perdu le contact.
+Forbindelse	Connection	Verbindung	Connexion
+Nettverk	Network	Netzwerk	Réseau
+Serieport eller USB-adapter	Serial port or USB adapter	Serielle Schnittstelle oder USB-Adapter	Port série ou adaptateur USB
+Adresse	Address	Adresse	Adresse
+192.168.10.20, eller med en annen port enn {}: 192.168.10.20:4000	192.168.10.20, or with a port other than {}: 192.168.10.20:4000	192.168.10.20, oder mit einem anderen Port als {}: 192.168.10.20:4000	192.168.10.20, ou avec un port autre que {} : 192.168.10.20:4000
+Port	Port	Anschluss	Port
+COM3 på Windows, /dev/ttyUSB0 på Linux	COM3 on Windows, /dev/ttyUSB0 on Linux	COM3 unter Windows, /dev/ttyUSB0 unter Linux	COM3 sous Windows, /dev/ttyUSB0 sous Linux
+Baudrate	Baud rate	Baudrate	Vitesse (bauds)
+Data, paritet, stopp	Data, parity, stop	Daten, Parität, Stopp	Données, parité, arrêt
+Fyll inn serieporten.	Fill in the serial port.	Geben Sie die serielle Schnittstelle an.	Indiquez le port série.
+Porten {} lot seg ikke åpne: {}	The port {} did not open: {}	Die Schnittstelle {} ließ sich nicht öffnen: {}	Le port {} ne s’est pas ouvert : {}
+Fyll inn adressen til instrumentet.	Fill in the instrument's address.	Geben Sie die Adresse des Geräts an.	Indiquez l’adresse de l’instrument.
+Ingen kontakt med {}: {}	No contact with {}: {}	Kein Kontakt mit {}: {}	Aucun contact avec {} : {}
+Instrumentet lukket forbindelsen.	The instrument closed the connection.	Das Gerät hat die Verbindung geschlossen.	L’instrument a fermé la connexion.
+Kontakten med instrumentet ble brutt: {}	The contact with the instrument was lost: {}	Der Kontakt zum Gerät ging verloren: {}	Le contact avec l’instrument a été perdu : {}
+Instrumentet er ikke tilkoblet.	The instrument is not connected.	Das Gerät ist nicht verbunden.	L’instrument n’est pas connecté.
+«{}» er ikke et spørsmål. Bare spørsmål som slutter med ? sendes, for eksempel MEAS:VOLT:DC?.	“{}” is not a question. Only questions that end with ? are sent, such as MEAS:VOLT:DC?.	„{}“ ist keine Frage. Nur Fragen, die mit ? enden, werden gesendet, zum Beispiel MEAS:VOLT:DC?.	« {} » n’est pas une question. Seules les questions finissant par ? sont envoyées, par exemple MEAS:VOLT:DC?.
+Navn	Name	Name	Nom
+Enhet	Unit	Einheit	Unité
+Spørsmål	Question	Frage	Question
+For eksempel MEAS:VOLT:DC?. Har et svar flere tall, skriv det samme spørsmålet på en rad for hvert av dem.	For example MEAS:VOLT:DC?. When an answer has several numbers, write the same question on a row for each.	Zum Beispiel MEAS:VOLT:DC?. Hat eine Antwort mehrere Zahlen, schreiben Sie dieselbe Frage für jede in eine eigene Zeile.	Par exemple MEAS:VOLT:DC?. Si une réponse a plusieurs nombres, écrivez la même question sur une ligne pour chacun.
+Skriv minst ett spørsmål i tabellen.	Write at least one question in the table.	Schreiben Sie mindestens eine Frage in die Tabelle.	Écrivez au moins une question dans le tableau.
+Svaret på {} er ikke en linje med tekst.	The answer to {} is not a line of text.	Die Antwort auf {} ist keine Textzeile.	La réponse à {} n’est pas une ligne de texte.
+Instrumentet svarte ikke på {} innen {} s.	The instrument did not answer {} within {} s.	Das Gerät hat {} nicht innerhalb von {} s beantwortet.	L’instrument n’a pas répondu à {} en {} s.
+Svaret på {} er ikke et tall: {}	The answer to {} is not a number: {}	Die Antwort auf {} ist keine Zahl: {}	La réponse à {} n’est pas un nombre : {}
+Svaret på {} har bare {} tall.	The answer to {} has only {} numbers.	Die Antwort auf {} hat nur {} Zahlen.	La réponse à {} n’a que {} nombres.
+Linjeslutt	Line end	Zeilenende	Fin de ligne
+Det som avslutter et spørsmål; de fleste tar LF	What ends a question; most take LF	Was eine Frage beendet; die meisten nehmen LF	Ce qui termine une question ; la plupart prennent LF
+Venter på svar (s)	Waits for an answer (s)	Wartet auf eine Antwort (s)	Attend une réponse (s)
+En langsom måling trenger mer	A slow measurement needs more	Eine langsame Messung braucht mehr	Une mesure lente demande plus
+Leser	Reads	Liest	Lit
+Det det er stilt til å måle (READ?)	What it is set to measure (READ?)	Was es zu messen eingestellt ist (READ?)	Ce qu’il est réglé pour mesurer (READ?)
+Den siste målingen (FETCH?)	Its last measurement (FETCH?)	Seine letzte Messung (FETCH?)	Sa dernière mesure (FETCH?)
+Mine egne spørsmål	My own questions	Meine eigenen Fragen	Mes propres questions
+Spørsmålene	Questions	Fragen	Questions
+Bare spørsmål sendes. MEAS…? stiller instrumentet til den målingen, READ? og FETCH? lar det stå som det er.	Only questions are sent. MEAS…? sets the instrument to that measurement, READ? and FETCH? leave it as it is.	Nur Fragen werden gesendet. MEAS…? stellt das Gerät auf diese Messung, READ? und FETCH? lassen es, wie es ist.	Seules des questions sont envoyées. MEAS…? règle l’instrument sur cette mesure, READ? et FETCH? le laissent tel quel.
+Målt verdi	Measured value	Messwert	Valeur mesurée
+Porten er åpen, men ingenting svarer på *IDN?. Sjekk adressen, baudraten og at instrumentet er stilt til SCPI.	The port is open, but nothing answers *IDN?. Check the address, the baud rate and that the instrument is set to SCPI.	Der Anschluss ist offen, aber nichts beantwortet *IDN?. Prüfen Sie Adresse, Baudrate und ob das Gerät auf SCPI eingestellt ist.	Le port est ouvert, mais rien ne répond à *IDN?. Vérifiez l’adresse, la vitesse et que l’instrument est réglé sur SCPI.
+Effekt L{}	Power L{}	Leistung L{}	Puissance L{}
+Samlet effekt	Total power	Gesamtleistung	Puissance totale
+Samlet tilsynelatende effekt	Total apparent power	Gesamtscheinleistung	Puissance apparente totale
+Samlet reaktiv effekt	Total reactive power	Gesamtblindleistung	Puissance réactive totale
+Tilsynelatende effekt	Apparent power	Scheinleistung	Puissance apparente
+Reaktiv effekt	Reactive power	Blindleistung	Puissance réactive
+Effektfaktor	Power factor	Leistungsfaktor	Facteur de puissance
+Frekvens	Frequency	Frequenz	Fréquence
+Importert energi	Energy imported	Bezogene Energie	Énergie importée
+Eksportert energi	Energy exported	Gelieferte Energie	Énergie exportée
+Type	Kind	Art	Genre
+Inngangsregister (4)	Input register (4)	Eingangsregister (4)	Registre d’entrée (4)
+Holderegister (3)	Holding register (3)	Halteregister (3)	Registre de maintien (3)
+Digital inngang (2)	Discrete input (2)	Diskreter Eingang (2)	Entrée discrète (2)
+Spole (1)	Coil (1)	Spule (1)	Bobine (1)
+Slik den sendes, fra 0. En liste som kaller det første holderegisteret 40001 eller 1, har det på 0.	As it is sent, from 0. A list that calls the first holding register 40001 or 1, has it at 0.	Wie sie gesendet wird, ab 0. Eine Liste, die das erste Halteregister 40001 oder 1 nennt, hat es auf 0.	Telle qu’elle est envoyée, à partir de 0. Une liste qui nomme le premier registre de maintien 40001 ou 1 l’a à 0.
+REAL (32 bit)	REAL (32 bits)	REAL (32 Bit)	REAL (32 bits)
+INT (16 bit)	INT (16 bits)	INT (16 Bit)	INT (16 bits)
+UINT (16 bit)	UINT (16 bits)	UINT (16 Bit)	UINT (16 bits)
+DINT (32 bit)	DINT (32 bits)	DINT (32 Bit)	DINT (32 bits)
+UDINT (32 bit)	UDINT (32 bits)	UDINT (32 Bit)	UDINT (32 bits)
+REAL, lavt ord først	REAL, low word first	REAL, niederwertiges Wort zuerst	REAL, mot bas en premier
+DINT, lavt ord først	DINT, low word first	DINT, niederwertiges Wort zuerst	DINT, mot bas en premier
+UDINT, lavt ord først	UDINT, low word first	UDINT, niederwertiges Wort zuerst	UDINT, mot bas en premier
+Format	Format	Format	Format
+Verdien ganges med dette, for eksempel 0.1	The value is multiplied by this, for example 0.1	Der Wert wird damit multipliziert, zum Beispiel 0.1	La valeur est multipliée par ceci, par exemple 0.1
+Faktor	Factor	Faktor	Facteur
+Adressen til {} er et tall fra 0 til 65535, ikke «{}».	The address of {} is a number from 0 to 65535, not “{}”.	Die Adresse von {} ist eine Zahl von 0 bis 65535, nicht „{}“.	L’adresse de {} est un nombre de 0 à 65535, pas « {} ».
+Faktoren til {} er ikke et tall: {}	The factor of {} is not a number: {}	Der Faktor von {} ist keine Zahl: {}	Le facteur de {} n’est pas un nombre : {}
+Skriv minst én verdi i tabellen.	Write at least one value in the table.	Schreiben Sie mindestens einen Wert in die Tabelle.	Écrivez au moins une valeur dans le tableau.
+Måleren vil ikke lese {} (Modbus-unntak {}). Sjekk typen og adressen.	The meter refuses to read {} (Modbus exception {}). Check the kind and the address.	Der Zähler verweigert das Lesen von {} (Modbus-Ausnahme {}). Prüfen Sie Art und Adresse.	Le compteur refuse de lire {} (exception Modbus {}). Vérifiez le genre et l’adresse.
+Unit {} svarer ikke.	Unit {} does not answer.	Unit {} antwortet nicht.	L’unité {} ne répond pas.
+Modbus-adressen til måleren	The meter's Modbus address	Die Modbus-Adresse des Zählers	L’adresse Modbus du compteur
+Måler	Meter	Zähler	Compteur
+Enhver måler: min egen liste	Any meter: my own list	Beliebiger Zähler: meine eigene Liste	Tout compteur : ma propre liste
+Eastron SDM630 (tre faser)	Eastron SDM630 (three phases)	Eastron SDM630 (drei Phasen)	Eastron SDM630 (trois phases)
+Eastron SDM120, SDM230 (én fase)	Eastron SDM120, SDM230 (one phase)	Eastron SDM120, SDM230 (eine Phase)	Eastron SDM120, SDM230 (une phase)
+Verdier	Values	Werte	Valeurs
+Registrene står i manualen til måleren	The registers stand in the meter's manual	Die Register stehen im Handbuch des Zählers	Les registres figurent dans le manuel du compteur
+unit {}	unit {}	Unit {}	unité {}
+Unit-adresse	Unit address	Unit-Adresse	Adresse de l’unité
+USB eller GPIB (VISA)	USB or GPIB (VISA)	USB oder GPIB (VISA)	USB ou GPIB (VISA)
+VISA-adresse	VISA address	VISA-Adresse	Adresse VISA
+Tom: instrumentet som blir funnet, for eksempel USB0::…::INSTR	Empty: the instrument that is found, such as USB0::…::INSTR	Leer: das gefundene Gerät, zum Beispiel USB0::…::INSTR	Vide : l’instrument trouvé, par exemple USB0::…::INSTR
+VISA er ikke installert på denne datamaskinen. Det kommer fra produsenten av instrumentet eller adapteren, for eksempel NI-VISA eller Keysight IO Libraries.	VISA is not installed on this computer. It comes from the maker of the instrument or of the adapter, for example NI-VISA or Keysight IO Libraries.	VISA ist auf diesem Computer nicht installiert. Es kommt vom Hersteller des Geräts oder des Adapters, zum Beispiel NI-VISA oder Keysight IO Libraries.	VISA n’est pas installé sur cet ordinateur. Il vient du fabricant de l’instrument ou de l’adaptateur, par exemple NI-VISA ou Keysight IO Libraries.
+VISA startet ikke: {}	VISA did not start: {}	VISA ist nicht gestartet: {}	VISA n’a pas démarré : {}
+VISA finner ikke noe instrument. Sjekk kabelen og at instrumentet er på.	VISA finds no instrument. Check the cable and that the instrument is on.	VISA findet kein Gerät. Prüfen Sie das Kabel und ob das Gerät eingeschaltet ist.	VISA ne trouve aucun instrument. Vérifiez le câble et que l’instrument est allumé.
+VISA finner flere instrumenter. Kopier ett av dem inn i feltet: {}	VISA finds several instruments. Copy one of them into the field: {}	VISA findet mehrere Geräte. Kopieren Sie eines davon in das Feld: {}	VISA trouve plusieurs instruments. Copiez l’un d’eux dans le champ : {}
+{} lot seg ikke åpne: {}	{} did not open: {}	{} ließ sich nicht öffnen: {}	{} ne s’est pas ouvert : {}

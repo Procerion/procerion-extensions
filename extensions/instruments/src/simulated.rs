@@ -3,7 +3,7 @@
 //! what the scope does then.
 use plc_runtime_client::instrument::{
     Channel, Choice, Clock, Connected, Description, Instrument, Samples, Setting, SettingKind,
-    Start, FORMAT,
+    Start,
 };
 use procerion_i18n::{format, tr};
 use std::collections::BTreeMap;
@@ -150,7 +150,8 @@ impl Instrument for Simulated {
             name: tr(name).into(),
         };
         Description {
-            format: FORMAT,
+            // Nothing here is newer, so Studio 0.999.371 takes it too.
+            format: 1,
             settings: vec![
                 Setting {
                     id: "model".into(),
@@ -172,6 +173,7 @@ impl Instrument for Simulated {
                     hint: tr("1 is what such an instrument usually has, 0 is none").into(),
                     standard: "1".into(),
                     kind: SettingKind::Number(0., 20.),
+                    ..Default::default()
                 },
                 Setting {
                     id: "lost_after".into(),
@@ -179,6 +181,7 @@ impl Instrument for Simulated {
                     hint: tr("To see what happens when a cable comes loose; 0: never").into(),
                     standard: "0".into(),
                     kind: SettingKind::Number(0., 3600.),
+                    ..Default::default()
                 },
             ],
         }
