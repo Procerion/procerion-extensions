@@ -303,7 +303,7 @@ impl App {
                 ui.add(
                     field(&mut broker.url)
                         .hint_text(hint("mqtt://homeassistant.local:1883"))
-                        .desired_width(320.0),
+                        .desired_width(332.0),
                 )
                 .on_hover_text(tr("The MQTT broker Home Assistant uses: mqtt://host:1883, or mqtts:// with TLS."));
                 if ui
@@ -317,13 +317,13 @@ impl App {
             ui.end_row();
             ui.label(tr("User name"));
             ui.horizontal(|ui| {
-                ui.add(field(&mut broker.username).desired_width(160.0));
+                ui.add(field(&mut broker.username).desired_width(172.0));
                 ui.label(tr("Password from the secret"));
                 let mut secret = broker.password_secret.clone().unwrap_or_default();
                 ui.add(
                     field(&mut secret)
                         .hint_text(hint(tr("secret's name")))
-                        .desired_width(160.0),
+                        .desired_width(172.0),
                 )
                 .on_hover_text(tr("The password is kept on the PLC, never in the project: save it in Studio under Data Sources → On the PLC → Secrets on the PLC, with this name."));
                 broker.password_secret = (!secret.trim().is_empty()).then(|| secret.trim().to_owned());
@@ -333,7 +333,7 @@ impl App {
             ui.add(
                 field(&mut broker.status_topic)
                     .hint_text(hint("procerion/plc/status"))
-                    .desired_width(240.0),
+                    .desired_width(252.0),
             )
             .on_hover_text(tr("The PLC keeps «online» here while its values are fresh and «offline» when not; Home Assistant shows the entities as unavailable then."));
             ui.end_row();
@@ -354,7 +354,7 @@ impl App {
                         ui.add(
                             field(&mut broker.client_id)
                                 .hint_text(hint(tr("made by the PLC")))
-                                .desired_width(200.0),
+                                .desired_width(212.0),
                         );
                         ui.end_row();
                         ui.label(tr("Keepalive"));
@@ -383,7 +383,7 @@ impl App {
                             egui::TextEdit::multiline(&mut broker.ca_pem)
                                 .hint_text(hint(tr("empty: the public roots")))
                                 .desired_rows(3)
-                                .desired_width(420.0)
+                                .desired_width(432.0)
                                 .font(egui::TextStyle::Monospace),
                         );
                         ui.end_row();
@@ -396,19 +396,19 @@ impl App {
         egui::Grid::new("ha-device").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Device name"));
             ui.horizontal(|ui| {
-                ui.add(field(&mut home.device.name).desired_width(200.0));
+                ui.add(field(&mut home.device.name).desired_width(212.0));
                 ui.label(tr("Area"));
-                ui.add(field(&mut home.device.suggested_area).hint_text(hint(tr("optional"))).desired_width(140.0));
+                ui.add(field(&mut home.device.suggested_area).hint_text(hint(tr("optional"))).desired_width(152.0));
             });
             ui.end_row();
             ui.label(tr("Node id"));
             ui.horizontal(|ui| {
-                ui.add(field(&mut home.node_id).desired_width(140.0))
+                ui.add(field(&mut home.node_id).desired_width(152.0))
                     .on_hover_text(tr("Names this PLC in Home Assistant; keep it when the PLC is renamed, or the entities come again under new ids."));
                 ui.label(tr("Topics under"));
-                ui.add(field(&mut home.base).desired_width(180.0));
+                ui.add(field(&mut home.base).desired_width(192.0));
                 ui.label(tr("Discovery prefix"));
-                ui.add(field(&mut home.prefix).desired_width(120.0));
+                ui.add(field(&mut home.prefix).desired_width(132.0));
             });
             ui.end_row();
             ui.label(tr("At most every"));
@@ -471,7 +471,7 @@ impl App {
                 names.show(ui, |ui, row| match rows[row] {
                     Some(i) => {
                         let name = &mut home.entities[i].name;
-                        let name = ui.add(field(name).desired_width(148.0));
+                        let name = ui.add(field(name).desired_width(160.0));
                         if focus == Some(i) {
                             // The entity Studio asked for: in view, with the keyboard on its
                             // name.
@@ -499,7 +499,7 @@ impl App {
             let taken: Vec<&str> = taken.iter().map(String::as_str).collect();
             let suggestions = setup::suggestions(home, variables);
             ui.add_enabled_ui(room, |ui| {
-                ui.menu_button(tr("+ From the program …"), |ui| {
+                procerion_ui::menu::button(ui, tr("+ From the program …"), |ui| {
                     if variables.variables.is_empty() {
                         ui.label(tr("Studio has not given the program's variables yet."));
                         return;
@@ -515,7 +515,7 @@ impl App {
                     {
                         let room = MAX_ENTITIES - home.entities.len();
                         home.entities.extend(suggestions.iter().take(room).cloned());
-                        ui.close_menu();
+                        procerion_ui::menu::close(ui);
                     }
                     ui.separator();
                     ui.add(field(filter).hint_text(hint(tr("Search the variables"))));
@@ -529,7 +529,7 @@ impl App {
                             let text = format!("{} · {} : {} · {}", entity.name, entity.path, entity.kind, tr(setup::component_text(entity.component)));
                             if ui.button(text).clicked() {
                                 home.entities.push(entity.clone());
-                                ui.close_menu();
+                                procerion_ui::menu::close(ui);
                             }
                         }
                     });
@@ -615,7 +615,7 @@ fn entity_row(
         entity.component,
         Component::Sensor | Component::Number | Component::Climate
     ) {
-        ui.add(field(&mut entity.unit).desired_width(50.0));
+        ui.add(field(&mut entity.unit).desired_width(62.0));
     } else {
         ui.label("");
     }
@@ -666,7 +666,7 @@ fn entity_row(
                 .add(
                     field(text)
                         .hint_text(hint("0=Away; 1=Home"))
-                        .desired_width(200.0),
+                        .desired_width(212.0),
                 )
                 .changed()
             {
@@ -675,7 +675,7 @@ fn entity_row(
         }
         _ => {}
     });
-    ui.add(field(&mut entity.id).desired_width(110.0))
+    ui.add(field(&mut entity.id).desired_width(122.0))
         .on_hover_text(tr("The entity's id under the node id: a–z, 0–9 and '_'. Home Assistant knows the entity by it."));
     if ui::cross(ui, tr("Remove")).clicked() {
         *remove = Some(i);
@@ -719,10 +719,10 @@ fn picker(
     point: &mut Point,
     fits: &dyn Fn(&str) -> bool,
 ) {
-    ui.add(field(&mut point.path).desired_width(140.0))
+    ui.add(field(&mut point.path).desired_width(152.0))
         .on_hover_text(format!("{} : {}", point.path, point.kind));
     ui.push_id(salt, |ui| {
-        ui.menu_button("…", |ui| {
+        procerion_ui::menu::button(ui, "…", |ui| {
             if variables.variables.is_empty() {
                 ui.label(tr("Studio has not given the program's variables yet."));
                 return;
@@ -749,7 +749,7 @@ fn picker(
                         if ui.button(text).clicked() {
                             point.path = variable.path.clone();
                             point.kind = variable.kind.clone();
-                            ui.close_menu();
+                            procerion_ui::menu::close(ui);
                         }
                     }
                 });
@@ -758,13 +758,13 @@ fn picker(
 }
 
 impl eframe::App for App {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.frame(ctx);
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.frame(ui);
     }
 }
 
 impl App {
-    fn frame(&mut self, ctx: &egui::Context) {
+    fn frame(&mut self, ctx: &mut egui::Ui) {
         self.take_search(ctx);
         if std::mem::take(&mut self.raise) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));

@@ -237,7 +237,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "plc-runtime-client"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.373#1b05e356bde4e17622e60efe00816b1e7566f80a"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.386#cff957ccc03854f6dde5372e9a7c13ca42d6d997"
 dependencies = [
  "base64",
  "procerion-i18n",
@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "procerion-homeassistant"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "plc-runtime-client",
  "procerion-i18n",
@@ -287,7 +287,7 @@ dependencies = [
 
 [[package]]
 name = "procerion-homekit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "num-bigint-dig",
  "plc-runtime-client",
@@ -308,7 +308,7 @@ dependencies = [
 [[package]]
 name = "procerion-i18n"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.373#1b05e356bde4e17622e60efe00816b1e7566f80a"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.386#cff957ccc03854f6dde5372e9a7c13ca42d6d997"
 
 [[package]]
 name = "procerion-instruments"
@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "procerion-ocpp"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "plc-runtime-client",
  "procerion-i18n",
@@ -351,7 +351,7 @@ dependencies = [
 [[package]]
 name = "procerion-serial"
 version = "0.1.0"
-source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.373#1b05e356bde4e17622e60efe00816b1e7566f80a"
+source = "git+https://github.com/Procerion/procerion.git?tag=v0.999.386#cff957ccc03854f6dde5372e9a7c13ca42d6d997"
 dependencies = [
  "libc",
  "serde",

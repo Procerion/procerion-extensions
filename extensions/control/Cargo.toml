@@ -7,5 +7,5 @@ license.workspace = true
 publish = false
 
 [dependencies]
-plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373" }
-procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.373" }
+plc-runtime-client = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.386" }
+procerion-i18n = { git = "https://github.com/Procerion/procerion.git", tag = "v0.999.386" }

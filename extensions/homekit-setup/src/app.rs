@@ -178,7 +178,7 @@ impl App {
             .spacing([12.0, 6.0])
             .show(ui, |ui| {
                 ui.label(tr("Name in the Home app"));
-                ui.add(field(&mut setup.name).desired_width(240.0));
+                ui.add(field(&mut setup.name).desired_width(252.0));
                 ui.end_row();
                 ui.label(tr("Setup code"));
                 ui.horizontal(|ui| {
@@ -268,7 +268,7 @@ impl App {
                 names.show(ui, |ui, row| match rows[row] {
                     Some(i) => {
                         let name = &mut setup.accessories[i].name;
-                        let name = ui.add(field(name).desired_width(168.0));
+                        let name = ui.add(field(name).desired_width(180.0));
                         if focus == Some(i) {
                             // The accessory Studio asked for: in view, with the keyboard on
                             // its name.
@@ -295,7 +295,7 @@ impl App {
             let taken: Vec<&str> = taken.iter().map(String::as_str).collect();
             let suggestions = setup::suggestions(setup, variables);
             ui.add_enabled_ui(room, |ui| {
-                ui.menu_button(tr("+ From the program …"), |ui| {
+                procerion_ui::menu::button(ui, tr("+ From the program …"), |ui| {
                     if variables.variables.is_empty() {
                         ui.label(tr("Studio has not given the program's variables yet."));
                         return;
@@ -311,7 +311,7 @@ impl App {
                         .clicked()
                     {
                         setup.accessories.extend(suggestions.iter().take(free).cloned());
-                        ui.close_menu();
+                        procerion_ui::menu::close(ui);
                     }
                     ui.separator();
                     ui.add(field(filter).hint_text(hint(tr("Search the variables"))));
@@ -334,7 +334,7 @@ impl App {
                             );
                             if ui.button(text).clicked() {
                                 setup.accessories.push(accessory.clone());
-                                ui.close_menu();
+                                procerion_ui::menu::close(ui);
                             }
                         }
                     });
@@ -400,7 +400,7 @@ fn accessory_row(
             &move |t| setup::fits(k, t),
         );
     });
-    ui.add(field(&mut accessory.id).desired_width(120.0))
+    ui.add(field(&mut accessory.id).desired_width(132.0))
         .on_hover_text(tr("The Home app knows the accessory by its id: letters, digits, '-' and '_'. Keep it, or the accessory comes again as a new one."));
     let remove = ui::cross(ui, tr("Remove")).clicked();
     ui.end_row();
@@ -488,10 +488,10 @@ fn picker(
     point: &mut Point,
     fits: &dyn Fn(&str) -> bool,
 ) {
-    ui.add(field(&mut point.path).desired_width(160.0))
+    ui.add(field(&mut point.path).desired_width(172.0))
         .on_hover_text(format!("{} : {}", point.path, point.kind));
     ui.push_id(salt, |ui| {
-        ui.menu_button("…", |ui| {
+        procerion_ui::menu::button(ui, "…", |ui| {
             if variables.variables.is_empty() {
                 ui.label(tr("Studio has not given the program's variables yet."));
                 return;
@@ -521,7 +521,7 @@ fn picker(
                         if ui.button(text).clicked() {
                             point.path = variable.path.clone();
                             point.kind = variable.kind.to_ascii_uppercase();
-                            ui.close_menu();
+                            procerion_ui::menu::close(ui);
                         }
                     }
                 });
@@ -530,13 +530,13 @@ fn picker(
 }
 
 impl eframe::App for App {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.frame(ctx);
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.frame(ui);
     }
 }
 
 impl App {
-    fn frame(&mut self, ctx: &egui::Context) {
+    fn frame(&mut self, ctx: &mut egui::Ui) {
         if std::mem::take(&mut self.raise) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
             ctx.send_viewport_cmd(egui::ViewportCommand::Focus);

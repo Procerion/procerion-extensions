@@ -5,7 +5,7 @@
 schema_version = 1
 id = "org.procerion.homeassistant"
 name = "Home Assistant"
-version = "0.1.1"
+version = "0.1.2"
 kind = "service"
 status = "service-ready"
 

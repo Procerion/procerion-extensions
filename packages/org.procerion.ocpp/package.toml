@@ -7,7 +7,7 @@
 schema_version = 1
 id = "org.procerion.ocpp"
 name = "OCPP central system"
-version = "0.2.0"
+version = "0.2.1"
 kind = "service"
 status = "service-ready"
 

@@ -129,7 +129,7 @@ impl App {
                 ui.vertical(|ui| {
                     ui.add(
                         field(&mut setup.password_secret)
-                            .desired_width(200.0)
+                            .desired_width(212.0)
                             .hint_text(hint(tr("none"))),
                     );
                     note(ui, tr("The password is kept on the PLC only: save it in Studio under Data sources → Secrets on the PLC."));
@@ -183,7 +183,7 @@ impl App {
                 .add(
                     egui::TextEdit::multiline(&mut self.tags)
                         .desired_rows(4)
-                        .desired_width(260.0)
+                        .desired_width(272.0)
                         .font(egui::TextStyle::Monospace),
                 )
                 .changed()
@@ -277,11 +277,11 @@ fn charger_fields(ui: &mut egui::Ui, charge_point: &mut ChargePoint, port: u16) 
         .spacing([12.0, 6.0])
         .show(ui, |ui| {
             ui.label(tr("Name"));
-            ui.add(field(&mut charge_point.name).desired_width(200.0));
+            ui.add(field(&mut charge_point.name).desired_width(212.0));
             ui.end_row();
             ui.label(tr("Charge point id"));
             ui.horizontal(|ui| {
-                ui.add(field(&mut charge_point.id).desired_width(200.0));
+                ui.add(field(&mut charge_point.id).desired_width(212.0));
                 note(ui, tr("as the charger names itself"));
             });
             ui.end_row();
@@ -291,7 +291,7 @@ fn charger_fields(ui: &mut egui::Ui, charge_point: &mut ChargePoint, port: u16) 
             ui.label(tr("Id tag of a remote start"));
             ui.add(
                 field(&mut charge_point.id_tag)
-                    .desired_width(200.0)
+                    .desired_width(212.0)
                     .hint_text(hint(procerion_ocpp::DEFAULT_ID_TAG)),
             );
             ui.end_row();
@@ -377,11 +377,11 @@ fn role_row(
     ui.horizontal(|ui| {
         ui.add(
             field(&mut point.path)
-                .desired_width(200.0)
+                .desired_width(212.0)
                 .hint_text(hint(tr("not used"))),
         );
         ui.push_id(role.standard().0, |ui| {
-            ui.menu_button("…", |ui| {
+            procerion_ui::menu::button(ui, "…", |ui| {
                 if variables.variables.is_empty() {
                     ui.label(tr("Studio has not given the program's variables yet."));
                     return;
@@ -410,7 +410,7 @@ fn role_row(
                             if ui.button(text).clicked() {
                                 point.path = variable.path.clone();
                                 point.kind = variable.kind.to_ascii_uppercase();
-                                ui.close_menu();
+                                procerion_ui::menu::close(ui);
                             }
                         }
                     });
@@ -436,13 +436,13 @@ fn role_row(
 }
 
 impl eframe::App for App {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.frame(ctx);
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.frame(ui);
     }
 }
 
 impl App {
-    fn frame(&mut self, ctx: &egui::Context) {
+    fn frame(&mut self, ctx: &mut egui::Ui) {
         if self.looked_at.elapsed() >= LOOK {
             // Studio removes the folder when it closes or the setup is gone from the project.
             if !self.folder.is_dir() {
